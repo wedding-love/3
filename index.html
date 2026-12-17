@@ -156,7 +156,8 @@
 
     /* ===== ОБЩИЕ СТИЛИ СЕКЦИЙ ===== */
     .section2,
-    .section3 {
+    .section3,
+    .section4 {
       width: 100%;
       padding: 40px 24px 50px;
       display: flex;
@@ -168,6 +169,11 @@
 
     .section3 {
       padding-top: 20px;
+    }
+
+    .section4 {
+      padding-top: 20px;
+      padding-bottom: 70px;
     }
 
     .invite-title {
@@ -208,7 +214,6 @@
       display: block;
     }
 
-    /* ДАТА — крупнее, малиновый цвет #DB1374 */
     .frame-date {
       position: absolute;
       top: 50%;
@@ -300,10 +305,57 @@
       transform: translateY(0);
     }
 
+    /* ===== ЧЕТВЁРТЫЙ БЛОК: ТАЙМИНГ ===== */
+    .timing-frame {
+      position: relative;
+      width: 100%;
+      max-width: 760px;
+      background-image: url('рамка.png');
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
+      background-position: center;
+      padding: 7% 10%;
+      box-sizing: border-box;
+    }
+
+    .timing-list {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(14px, 2.2vw, 22px);
+    }
+
+    .timing-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    /* Время и название события — малиновый + Woodstick */
+    .timing-time {
+      color: #DB1374;
+      font-family: 'Woodstick', Arial, sans-serif;
+      font-size: clamp(20px, 3vw, 32px);
+      line-height: 1.15;
+      letter-spacing: 0.5px;
+    }
+
+    /* Описание — лаймовый + Comfortaa */
+    .timing-desc {
+      color: #DBE586;
+      font-family: 'Comfortaa', Arial, sans-serif;
+      font-weight: 600;
+      font-size: clamp(13px, 1.5vw, 17px);
+      line-height: 1.4;
+      margin-top: 4px;
+      max-width: 90%;
+    }
+
     /* ===== МОБИЛЬНАЯ АДАПТАЦИЯ ===== */
     @media (max-width: 760px) {
       .section2,
-      .section3 {
+      .section3,
+      .section4 {
         padding: 30px 12px 40px;
       }
 
@@ -346,10 +398,26 @@
         max-height: 40vh;
       }
 
-      /* Дата крупнее и на мобильном */
       .frame-date {
         font-size: clamp(32px, 10vw, 56px);
         letter-spacing: 2px;
+      }
+
+      /* Тайминг на мобильном */
+      .timing-frame {
+        padding: 10% 12%;
+      }
+
+      .timing-time {
+        font-size: 17px;
+      }
+
+      .timing-desc {
+        font-size: 12px;
+      }
+
+      .timing-list {
+        gap: 12px;
       }
     }
 
@@ -446,10 +514,46 @@
     </div>
   </section>
 
+  <!-- ЧЕТВЁРТЫЙ БЛОК: ТАЙМИНГ -->
+  <section class="section4">
+    <h2 class="invite-title reveal">Тайминг</h2>
+
+    <div class="timing-frame reveal" style="transition-delay: 0.15s">
+      <div class="timing-list">
+
+        <div class="timing-item">
+          <div class="timing-time">14:00 — Роспись в ЗАГСе</div>
+          <div class="timing-desc">Торжественная церемония бракосочетания</div>
+        </div>
+
+        <div class="timing-item">
+          <div class="timing-time">15:00 — Фотосессия</div>
+          <div class="timing-desc">Прогулка и памятные кадры с гостями</div>
+        </div>
+
+        <div class="timing-item">
+          <div class="timing-time">16:00 — Сбор гостей</div>
+          <div class="timing-desc">Встреча гостей и welcome-напитки</div>
+        </div>
+
+        <div class="timing-item">
+          <div class="timing-time">17:00 — Банкет</div>
+          <div class="timing-desc">Праздничный ужин, поздравления и танцы</div>
+        </div>
+
+        <div class="timing-item">
+          <div class="timing-time">22:00 — Завершение вечера</div>
+          <div class="timing-desc">Финальный танец и сладкий стол</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
   <div class="error-message" id="errorMessage">
     Не удалось загрузить изображение. Проверьте, что файлы «1.png»,
-    «овал.png», «зал.png» и «ofont.ru_Woodstick.ttf» лежат рядом
-    с index.html.
+    «овал.png», «зал.png», «рамка.png» и «ofont.ru_Woodstick.ttf»
+    лежат рядом с index.html.
   </div>
 
   <script>
