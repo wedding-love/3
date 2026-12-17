@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Мы женимся! — Артём и Яна</title>
 
-  <!-- Google Fonts: Cormorant Garamond (курсив) для абзаца-приглашения -->
+  <!-- Google Fonts: Comfortaa (плотный «маркерный» шрифт для приглашения) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@600;700&display=swap" rel="stylesheet">
 
   <style>
     /* Подключение шрифта Woodstick */
@@ -33,7 +33,7 @@
     }
 
     body {
-      background-color: #DB1374; /* Сплошной фон */
+      background-color: #DB1374;
       overflow-x: hidden;
       overflow-y: auto;
       font-family: 'Woodstick', Arial, sans-serif;
@@ -162,7 +162,7 @@
       transform: translateY(0);
     }
 
-    /* Заголовок — шрифт Woodstick */
+    /* Заголовок — Woodstick */
     .invite-title {
       color: #DBE586;
       font-family: 'Woodstick', Arial, sans-serif;
@@ -173,20 +173,51 @@
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
     }
 
-    /* Основной текст — Cormorant Garamond Italic */
+    /* Основной абзац — Comfortaa 700 (плотный «маркерный») */
     .invite-text {
       color: #DBE586;
-      font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-      font-style: italic;
-      font-weight: 400;
-      font-size: clamp(20px, 2.4vw, 28px);
+      font-family: 'Comfortaa', 'Arial', sans-serif;
+      font-weight: 700;
+      font-size: clamp(18px, 2.1vw, 24px);
       line-height: 1.55;
       max-width: 720px;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.2px;
     }
 
-    .invite-text p + p {
-      margin-top: 18px;
+    /* Блок с рамкой и датой внутри */
+    .frame-block {
+      position: relative;
+      display: inline-block;
+      margin-top: 48px;
+      max-width: 92vw;
+      line-height: 0;
+    }
+
+    .frame-img {
+      max-width: 100%;
+      max-height: 60vh;
+      width: auto;
+      height: auto;
+      display: block;
+    }
+
+    .frame-date {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: #DBE586;
+      font-family: 'Woodstick', Arial, sans-serif;
+      font-size: clamp(28px, 5vw, 60px);
+      line-height: 1;
+      letter-spacing: 2px;
+      text-align: center;
+      white-space: nowrap;
+      background: transparent;
+      padding: 0;
+      border: 0;
+      pointer-events: none;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
     }
 
     /* Сообщение об ошибке загрузки */
@@ -240,7 +271,16 @@
     <h2 class="invite-title">Дорогие гости</h2>
     <div class="invite-text">
       <p>С радостью приглашаем вас разделить с нами самый счастливый день нашей жизни — день нашей свадьбы.</p>
-      <p>Будем счастливы видеть вас среди самых дорогих и близких людей в этот важный для нас день.</p>
+    </div>
+
+    <!-- Рамка с датой внутри -->
+    <div class="frame-block">
+      <img
+        class="frame-img"
+        src="рамка.png"
+        alt="Рамка"
+      >
+      <div class="frame-date">18.08.2027</div>
     </div>
   </section>
 
