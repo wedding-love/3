@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Мы женимся! — Артём и Яна</title>
 
-  <!-- Google Fonts: Cormorant Garamond для абзаца-приглашения -->
+  <!-- Google Fonts: Cormorant Garamond (курсив) для абзаца-приглашения -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
 
   <style>
     /* Подключение шрифта Woodstick */
@@ -48,7 +48,6 @@
       overflow: hidden;
     }
 
-    /* Обёртка для верхнего текста */
     .top-text-wrap {
       position: absolute;
       top: 80px;
@@ -60,7 +59,6 @@
       text-align: center;
     }
 
-    /* Текст над фото — появление слева направо */
     .top-text {
       color: #DBE586;
       font-family: 'Woodstick', Arial, sans-serif;
@@ -82,7 +80,6 @@
       }
     }
 
-    /* Фото — прижато к низу первого экрана */
     .photo-block {
       position: absolute;
       left: 50%;
@@ -109,11 +106,10 @@
       transform: scale(1);
     }
 
-    /* Текст поверх фото — без подложки, цвет #DB1374 */
     .bottom-text {
       position: absolute;
       left: 50%;
-      bottom: calc(16% - 4px);   /* опущено ещё на 2px */
+      bottom: calc(16% - 4px);
       transform: translateX(-50%);
       color: #DB1374;
       font-family: 'Woodstick', Arial, sans-serif;
@@ -128,7 +124,6 @@
       text-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
     }
 
-    /* Имена — появление справа налево по порядку */
     .name {
       display: inline-block;
       opacity: 0;
@@ -167,6 +162,7 @@
       transform: translateY(0);
     }
 
+    /* Заголовок — шрифт Woodstick */
     .invite-title {
       color: #DBE586;
       font-family: 'Woodstick', Arial, sans-serif;
@@ -177,12 +173,14 @@
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
     }
 
+    /* Основной текст — Cormorant Garamond Italic */
     .invite-text {
       color: #DBE586;
       font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      font-weight: 400;
       font-size: clamp(20px, 2.4vw, 28px);
       line-height: 1.55;
-      font-weight: 400;
       max-width: 720px;
       letter-spacing: 0.3px;
     }
@@ -284,7 +282,6 @@
 
       observer.observe(inviteBlock);
     } else {
-      // Фолбэк для старых браузеров
       inviteBlock.classList.add('is-visible');
     }
   </script>
