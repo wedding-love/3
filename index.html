@@ -34,22 +34,23 @@
       flex-direction: column;
       align-items: center;
       justify-content: flex-end; /* фото прижато к низу экрана */
-      padding: 20px 20px 28px;
+      padding: 12px 12px 16px;
       overflow: hidden;
       font-family: 'Woodstick', Arial, sans-serif;
       color: #DBE586;
     }
 
-    /* Текст над фото */
+    /* Текст над фото — шрифт чуть больше */
     .top-text {
       color: #DBE586;
       font-family: 'Woodstick', Arial, sans-serif;
-      font-size: clamp(28px, 5.5vw, 60px);
-      line-height: 1.1;
+      font-size: clamp(36px, 7vw, 78px);
+      line-height: 1.05;
       letter-spacing: 1px;
       text-align: center;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      flex: 0 0 auto;
     }
 
     /* Блок фото + текст поверх фото */
@@ -57,11 +58,12 @@
       position: relative;
       display: inline-block;
       line-height: 0;
+      max-width: 95vw;
     }
 
     .photo {
-      max-width: 90vw;
-      max-height: 68vh;
+      max-width: 95vw;
+      max-height: 80vh;
       width: auto;
       height: auto;
       display: block;
@@ -76,15 +78,15 @@
       transform: scale(1);
     }
 
-    /* Текст в конце экрана поверх фото — без подложки */
+    /* Текст в конце экрана поверх фото — без подложки, цвет #DB1374 */
     .bottom-text {
       position: absolute;
       left: 50%;
-      bottom: 6%;
+      bottom: 12%; /* чуть выше, чем было */
       transform: translateX(-50%);
-      color: #DBE586;
+      color: #DB1374;
       font-family: 'Woodstick', Arial, sans-serif;
-      font-size: clamp(22px, 4vw, 46px);
+      font-size: clamp(24px, 4.2vw, 48px);
       line-height: 1;
       white-space: nowrap;
       text-align: center;
@@ -92,7 +94,7 @@
       padding: 0;
       border: 0;
       pointer-events: none;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
     }
 
     /* Сообщение об ошибке загрузки */
