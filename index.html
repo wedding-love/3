@@ -28,10 +28,10 @@
       overflow-y: auto;
       font-family: 'Woodstick', Arial, sans-serif;
       color: #DBE586;
+      padding-bottom: 0;      /* нет отступа внизу страницы */
     }
 
     /* ===== АНИМАЦИИ ===== */
-    /* Кнопки — снизу вверх */
     .reveal {
       opacity: 0;
       transform: translateY(40px);
@@ -40,7 +40,6 @@
     }
     .reveal.is-visible { opacity: 1; transform: translateY(0); }
 
-    /* Текст — слева направо */
     .reveal-left {
       opacity: 0;
       transform: translateX(-70px);
@@ -49,7 +48,6 @@
     }
     .reveal-left.is-visible { opacity: 1; transform: translateX(0); }
 
-    /* Текст — справа налево */
     .reveal-right {
       opacity: 0;
       transform: translateX(70px);
@@ -58,7 +56,6 @@
     }
     .reveal-right.is-visible { opacity: 1; transform: translateX(0); }
 
-    /* Фото — плавное появление + потряхивание */
     .reveal-photo {
       opacity: 0;
       transform: scale(0.9);
@@ -70,7 +67,6 @@
     .reveal-photo.is-visible > img {
       animation: photoShake 2.5s ease-in-out 0.7s infinite;
     }
-    /* Случай с фоном-картинкой (тайминг) — трясём весь блок */
     .timing-frame.reveal-photo.is-visible {
       animation: photoIn 0.7s ease-out forwards, photoShake 2.5s ease-in-out 0.7s infinite;
     }
@@ -192,7 +188,12 @@
     .section6 { padding-top: 20px; padding-bottom: 40px; }
     .section7 { padding-top: 70px; padding-bottom: 60px; }
     .section8 { padding-top: 20px; padding-bottom: 100px; padding-left: 24px; padding-right: 24px; }
-    .section9 { padding-top: 20px; padding-bottom: 40px; padding-left: 24px; padding-right: 24px; }
+
+    /* ПАРА.PNG — к самому низу страницы, без отступов */
+    .section9 {
+      padding: 10px 0 0;   /* без боковых и нижнего отступов */
+      margin: 0;
+    }
 
     .invite-title {
       color: #DBE586;
@@ -260,7 +261,6 @@
     }
 
     .venue-photo-wrap { line-height: 0; width: 100%; }
-
     .venue-photo { width: 100%; height: auto; display: block; }
 
     .venue-info {
@@ -689,9 +689,9 @@
 
     .contact-tg { opacity: 0.85; }
 
-    /* ===== ДЕВЯТЫЙ БЛОК: ПАРА.png ===== */
+    /* ===== ДЕВЯТЫЙ БЛОК: ПАРА.PNG — уменьшено в 3 раза, вплотную к низу ===== */
     .pair-photo-wrap {
-      max-width: 720px;
+      max-width: 240px;       /* было 720px — уменьшено в 3 раза */
       width: 100%;
       line-height: 0;
       margin: 0 auto;
@@ -791,7 +791,10 @@
       }
       .section7 { padding-top: 50px; padding-bottom: 50px; }
       .section8 { padding-top: 20px; padding-bottom: 70px; padding-left: 16px; padding-right: 16px; }
-      .section9 { padding-top: 10px; padding-bottom: 30px; padding-left: 16px; padding-right: 16px; }
+
+      /* Пара на мобильном — тоже вплотную к низу и уменьшено */
+      .section9 { padding: 10px 0 0; }
+      .pair-photo-wrap { max-width: 180px; }
 
       .venue-grid { gap: 14px; grid-template-columns: 1fr 1fr; }
       .venue-info { gap: 12px; align-items: flex-start; text-align: left; }
@@ -1022,7 +1025,6 @@
       </div>
 
       <form class="survey-form reveal" id="surveyForm" novalidate style="transition-delay: 0.2s">
-
         <div class="survey-field">
           <div class="survey-label">1. Ваше имя и фамилия</div>
           <input type="text" name="name" class="survey-input" placeholder="Иван Иванов" autocomplete="name">
@@ -1111,7 +1113,7 @@
     </div>
   </section>
 
-  <!-- ДЕВЯТЫЙ БЛОК: ПАРА.PNG — в самом конце -->
+  <!-- ДЕВЯТЫЙ БЛОК: ПАРА.PNG — уменьшено в 3 раза, вплотную к самому низу -->
   <section class="section9">
     <div class="pair-photo-wrap reveal-photo">
       <img class="pair-photo" src="пара.png" alt="Артём и Яна">
@@ -1152,7 +1154,6 @@
   </div>
 
   <script>
-    /* ===== ГЛАВНОЕ ФОТО ===== */
     const photo = document.getElementById('mainPhoto');
     const errorMessage = document.getElementById('errorMessage');
 
@@ -1170,7 +1171,6 @@
       photo.classList.add('is-visible');
     }
 
-    /* ===== КНОПКИ И ФОТО: IntersectionObserver ===== */
     const observerEls = document.querySelectorAll('.reveal, .reveal-photo');
 
     if ('IntersectionObserver' in window) {
@@ -1191,7 +1191,6 @@
       observerEls.forEach(el => el.classList.add('is-visible'));
     }
 
-    /* ===== ТЕКСТ (reveal-left / reveal-right): только при полной видимости ===== */
     const textEls = document.querySelectorAll('.reveal-left, .reveal-right');
 
     function handleTextReveals() {
@@ -1211,7 +1210,6 @@
     window.addEventListener('resize', handleTextReveals, { passive: true });
     handleTextReveals();
 
-    /* ===== МОДАЛЬНОЕ ОКНО ===== */
     const openModalBtn = document.getElementById('openModal');
     const closeModalBtn = document.getElementById('closeModal');
     const modalOverlay = document.getElementById('modalOverlay');
@@ -1230,9 +1228,7 @@
     closeModalBtn.addEventListener('click', closeModal);
 
     modalOverlay.addEventListener('click', (e) => {
-      if (e.target === modalOverlay) {
-        closeModal();
-      }
+      if (e.target === modalOverlay) closeModal();
     });
 
     document.addEventListener('keydown', (e) => {
@@ -1241,7 +1237,6 @@
       }
     });
 
-    /* ===== АНКЕТА: ОТПРАВКА (демо) ===== */
     const surveyForm = document.getElementById('surveyForm');
     const surveyThanks = document.getElementById('surveyThanks');
 
