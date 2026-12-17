@@ -95,7 +95,7 @@
     .photo-block {
       position: absolute;
       left: 50%;
-      bottom: -6vh;                 /* фото ещё чуть ниже и крупнее */
+      bottom: -6vh;
       transform: translateX(-50%);
       line-height: 0;
       z-index: 1;
@@ -103,7 +103,7 @@
 
     .photo {
       max-width: 100vw;
-      max-height: 96vh;              /* чуть увеличили */
+      max-height: 96vh;
       width: auto;
       height: auto;
       display: block;
@@ -157,7 +157,8 @@
     /* ===== ОБЩИЕ СТИЛИ СЕКЦИЙ ===== */
     .section2,
     .section3,
-    .section4 {
+    .section4,
+    .section5 {
       width: 100%;
       padding: 40px 24px 50px;
       display: flex;
@@ -173,7 +174,12 @@
 
     .section4 {
       padding-top: 20px;
-      padding-bottom: 70px;
+      padding-bottom: 60px;
+    }
+
+    .section5 {
+      padding-top: 20px;
+      padding-bottom: 80px;
     }
 
     .invite-title {
@@ -305,23 +311,23 @@
       transform: translateY(0);
     }
 
-    /* ===== ЧЕТВЁРТЫЙ БЛОК: ТАЙМИНГ ===== */
+    /* ===== ЧЕТВЁРТЫЙ БЛОК: ТАЙМИНГ (УВЕЛИЧЕН) ===== */
     .timing-frame {
       position: relative;
       width: 100%;
-      max-width: 760px;
+      max-width: 920px;              /* было 760px — растянули */
       background-image: url('рамка.png');
       background-size: 100% 100%;
       background-repeat: no-repeat;
       background-position: center;
-      padding: 7% 10%;
+      padding: 8% 11%;               /* чуть больше внутри */
       box-sizing: border-box;
     }
 
     .timing-list {
       display: flex;
       flex-direction: column;
-      gap: clamp(14px, 2.2vw, 22px);
+      gap: clamp(18px, 2.6vw, 28px);
     }
 
     .timing-item {
@@ -331,32 +337,73 @@
       text-align: center;
     }
 
-    /* Время и название события — малиновый + Woodstick, одна строка */
     .timing-time {
       color: #DB1374;
       font-family: 'Woodstick', Arial, sans-serif;
-      font-size: clamp(18px, 2.4vw, 26px);
+      font-size: clamp(20px, 2.6vw, 30px);
       line-height: 1.15;
       letter-spacing: 0.3px;
       white-space: nowrap;
     }
 
-    /* Описание — тоже малиновый, Comfortaa */
     .timing-desc {
       color: #DB1374;
       font-family: 'Comfortaa', Arial, sans-serif;
       font-weight: 600;
-      font-size: clamp(13px, 1.5vw, 17px);
+      font-size: clamp(14px, 1.6vw, 19px);
       line-height: 1.4;
-      margin-top: 4px;
+      margin-top: 5px;
       max-width: 92%;
     }
+
+    /* ===== ПЯТЫЙ БЛОК: ДРЕСС-КОД ===== */
+    .dress-text {
+      color: #DBE586;
+      font-family: 'Comfortaa', Arial, sans-serif;
+      font-weight: 700;
+      font-size: clamp(16px, 1.9vw, 22px);
+      line-height: 1.55;
+      max-width: 720px;
+      letter-spacing: 0.2px;
+      margin-bottom: 30px;
+    }
+
+    .dress-palette {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+      max-width: 760px;
+    }
+
+    /* Квадратик с обводкой в цвет (маркерный стиль) */
+    .dress-swatch {
+      width: clamp(56px, 9vw, 92px);
+      height: clamp(56px, 9vw, 92px);
+      border-radius: 12px;
+      border: 5px solid currentColor;       /* обводка в цвет квадрата */
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .dress-swatch:hover {
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    /* 5 ярких цветов палитры */
+    .swatch-1 { color: #DB1374; background-color: #DB1374; }
+    .swatch-2 { color: #DBE586; background-color: #DBE586; }
+    .swatch-3 { color: #FFB347; background-color: #FFB347; }
+    .swatch-4 { color: #FFE66D; background-color: #FFE66D; }
+    .swatch-5 { color: #7B68EE; background-color: #7B68EE; }
 
     /* ===== МОБИЛЬНАЯ АДАПТАЦИЯ ===== */
     @media (max-width: 760px) {
       .section2,
       .section3,
-      .section4 {
+      .section4,
+      .section5 {
         padding: 30px 12px 40px;
       }
 
@@ -409,17 +456,25 @@
         padding: 10% 12%;
       }
 
-      /* Время и название — одна строка, но мельче */
       .timing-time {
-        font-size: clamp(13px, 4.2vw, 17px);
+        font-size: clamp(15px, 4.4vw, 19px);
         letter-spacing: 0;
       }
 
       .timing-desc {
-        font-size: 11px;
+        font-size: 12px;
       }
 
       .timing-list {
+        gap: 14px;
+      }
+
+      /* Дресс-код на мобильном */
+      .dress-text {
+        font-size: 14px;
+      }
+
+      .dress-palette {
         gap: 12px;
       }
     }
@@ -550,6 +605,23 @@
         </div>
 
       </div>
+    </div>
+  </section>
+
+  <!-- ПЯТЫЙ БЛОК: ДРЕСС-КОД -->
+  <section class="section5">
+    <h2 class="invite-title reveal">Дресс-код</h2>
+
+    <div class="dress-text reveal" style="transition-delay: 0.15s">
+      <p>Будем благодарны, если вы поддержите нашу цветовую палитру в своих нарядах — выбирайте яркие оттенки, которые гармонируют с настроением праздника.</p>
+    </div>
+
+    <div class="dress-palette reveal" style="transition-delay: 0.3s">
+      <div class="dress-swatch swatch-1"></div>
+      <div class="dress-swatch swatch-2"></div>
+      <div class="dress-swatch swatch-3"></div>
+      <div class="dress-swatch swatch-4"></div>
+      <div class="dress-swatch swatch-5"></div>
     </div>
   </section>
 
