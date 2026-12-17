@@ -399,7 +399,6 @@
     .swatch-4 { color: #FFE66D; background-color: #FFE66D; }
     .swatch-5 { color: #7B68EE; background-color: #7B68EE; }
 
-    /* Фото образы.png после палитры */
     .dress-image-wrap {
       margin-top: 40px;
       max-width: 720px;
@@ -505,7 +504,6 @@
       box-sizing: border-box;
     }
 
-    /* Текст под заголовком «Анкета гостя» */
     .survey-intro {
       color: #DBE586;
       font-family: 'Comfortaa', Arial, sans-serif;
@@ -518,7 +516,6 @@
       letter-spacing: 0.2px;
     }
 
-    /* Дата — тот же шрифт и размер, просто чуть жирнее */
     .survey-intro .date {
       color: #DBE586;
       font-family: 'Comfortaa', Arial, sans-serif;
@@ -647,53 +644,79 @@
     }
 
     /* ===== ВОСЬМОЙ БЛОК: КОНТАКТЫ ===== */
-    .contacts-grid {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 20px;
-      max-width: 1000px;
-      width: 100%;
+    .contacts-intro {
+      color: #DBE586;
+      font-family: 'Comfortaa', Arial, sans-serif;
+      font-weight: 700;
+      font-size: clamp(15px, 1.8vw, 20px);
+      line-height: 1.55;
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 34px;
+      letter-spacing: 0.2px;
     }
 
-    /* Квадратные плитки (не кнопки) — лаймовый фон, малиновый текст */
-    .contact-tile {
+    /* Два квадрата в одну строку: слева невеста, справа жених */
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 26px;
+      max-width: 720px;
+      width: 100%;
+      margin: 0 auto;
+      align-items: stretch;
+    }
+
+    .contact-card {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      flex: 1 1 220px;
-      max-width: 280px;
-      min-height: 130px;
-      padding: 22px 18px;
+      gap: 8px;
+      padding: 26px 16px;
       background-color: #DBE586;
       color: #DB1374;
-      border-radius: 14px;
-      text-decoration: none;
+      border-radius: 18px;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      text-decoration: none;
+      aspect-ratio: 1 / 1;       /* квадрат */
       transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
 
-    .contact-tile:hover {
+    .contact-card:hover {
       transform: translateY(-4px);
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
     }
 
-    .contact-label {
+    .contact-role {
       font-family: 'Woodstick', Arial, sans-serif;
-      font-size: clamp(18px, 2vw, 24px);
+      font-size: clamp(20px, 2.4vw, 28px);
       line-height: 1;
       letter-spacing: 0.5px;
+      margin-bottom: 4px;
     }
 
-    .contact-value {
+    .contact-person-name {
       font-family: 'Comfortaa', Arial, sans-serif;
       font-weight: 700;
       font-size: clamp(14px, 1.6vw, 18px);
-      line-height: 1.3;
-      text-align: center;
+      line-height: 1.2;
+    }
+
+    .contact-phone {
+      font-family: 'Comfortaa', Arial, sans-serif;
+      font-weight: 700;
+      font-size: clamp(13px, 1.5vw, 17px);
+      line-height: 1.2;
       white-space: nowrap;
+    }
+
+    .contact-tg {
+      font-family: 'Comfortaa', Arial, sans-serif;
+      font-weight: 700;
+      font-size: clamp(13px, 1.5vw, 17px);
+      line-height: 1.2;
+      opacity: 0.85;
     }
 
     /* ===== МОДАЛЬНОЕ ОКНО ===== */
@@ -872,16 +895,14 @@
       .survey-option input { width: 16px; height: 16px; }
       .survey-submit { font-size: 15px; padding: 10px 22px; }
 
-      /* Контакты на мобильном */
+      /* Контакты на мобильном — остаются в 2 колонки */
+      .contacts-intro { font-size: 13px; margin-bottom: 22px; }
       .contacts-grid { gap: 12px; }
-      .contact-tile {
-        flex: 1 1 100%;
-        max-width: 100%;
-        min-height: 110px;
-        padding: 18px 14px;
-      }
-      .contact-label { font-size: 18px; }
-      .contact-value { font-size: 14px; }
+      .contact-card { padding: 16px 10px; gap: 5px; border-radius: 14px; }
+      .contact-role { font-size: 16px; }
+      .contact-person-name { font-size: 12px; }
+      .contact-phone { font-size: 11px; }
+      .contact-tg { font-size: 11px; }
 
       .modal { padding: 40px 20px 30px; }
     }
@@ -1064,7 +1085,6 @@
     <div class="survey-block reveal">
       <h2 class="invite-title" style="margin-bottom: 14px;">Анкета гостя</h2>
 
-      <!-- Текст под заголовком, дата тем же шрифтом и размером, чуть жирнее -->
       <div class="survey-intro">
         Пожалуйста, подтвердите своё присутствие до <span class="date">02.06.2027</span> — это поможет нам всё подготовить и сделать праздник удобным для каждого гостя.
       </div>
@@ -1181,21 +1201,26 @@
   <section class="section8">
     <h2 class="invite-title reveal">Контакты</h2>
 
+    <div class="contacts-intro reveal" style="transition-delay: 0.1s">
+      Если у вас возникнут вопросы — свяжитесь с нами в любой удобный момент, мы всегда на связи.
+    </div>
+
     <div class="contacts-grid">
-      <a href="tel:+79001112233" class="contact-tile reveal" style="transition-delay: 0.15s">
-        <span class="contact-label">Невеста</span>
-        <span class="contact-value">+7 900 111-22-33</span>
-      </a>
+      <!-- Невеста — слева -->
+      <div class="contact-card reveal" style="transition-delay: 0.2s">
+        <span class="contact-role">Невеста</span>
+        <span class="contact-person-name">Яна</span>
+        <a href="tel:+79001112233" class="contact-phone">+7 900 111-22-33</a>
+        <a href="https://t.me/yana_tg" target="_blank" rel="noopener noreferrer" class="contact-tg">@yana_tg</a>
+      </div>
 
-      <a href="tel:+79004445566" class="contact-tile reveal" style="transition-delay: 0.25s">
-        <span class="contact-label">Жених</span>
-        <span class="contact-value">+7 900 444-55-66</span>
-      </a>
-
-      <a href="https://t.me/username" target="_blank" rel="noopener noreferrer" class="contact-tile reveal" style="transition-delay: 0.35s">
-        <span class="contact-label">Telegram</span>
-        <span class="contact-value">@username</span>
-      </a>
+      <!-- Жених — справа -->
+      <div class="contact-card reveal" style="transition-delay: 0.3s">
+        <span class="contact-role">Жених</span>
+        <span class="contact-person-name">Артём</span>
+        <a href="tel:+79004445566" class="contact-phone">+7 900 444-55-66</a>
+        <a href="https://t.me/artem_tg" target="_blank" rel="noopener noreferrer" class="contact-tg">@artem_tg</a>
+      </div>
     </div>
   </section>
 
