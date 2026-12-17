@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Мы женимся! — Артём и Яна</title>
 
-  <!-- Google Fonts: Comfortaa (плотный «маркерный» шрифт для приглашения) -->
+  <!-- Google Fonts: Comfortaa (плотный «маркерный» шрифт) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@600;700&display=swap" rel="stylesheet">
@@ -38,6 +38,18 @@
       overflow-y: auto;
       font-family: 'Woodstick', Arial, sans-serif;
       color: #DBE586;
+    }
+
+    /* ===== УНИВЕРСАЛЬНАЯ АНИМАЦИЯ ПОЯВЛЕНИЯ ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     /* ===== ПЕРВЫЙ ЭКРАН ===== */
@@ -142,8 +154,9 @@
       }
     }
 
-    /* ===== ВТОРОЙ БЛОК (ПРИГЛАШЕНИЕ) ===== */
-    .section2 {
+    /* ===== ОБЩИЕ СТИЛИ ДЛЯ СЕКЦИЙ ===== */
+    .section2,
+    .section3 {
       width: 100%;
       padding: 80px 24px 100px;
       display: flex;
@@ -151,18 +164,8 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-
-      opacity: 0;
-      transform: translateY(40px);
-      transition: opacity 0.9s ease, transform 0.9s ease;
     }
 
-    .section2.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Заголовок — Woodstick */
     .invite-title {
       color: #DBE586;
       font-family: 'Woodstick', Arial, sans-serif;
@@ -173,10 +176,10 @@
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
     }
 
-    /* Основной абзац — Comfortaa 700 (плотный «маркерный») */
+    /* ===== ВТОРОЙ БЛОК (ПРИГЛАШЕНИЕ) ===== */
     .invite-text {
       color: #DBE586;
-      font-family: 'Comfortaa', 'Arial', sans-serif;
+      font-family: 'Comfortaa', Arial, sans-serif;
       font-weight: 700;
       font-size: clamp(18px, 2.1vw, 24px);
       line-height: 1.55;
@@ -184,7 +187,7 @@
       letter-spacing: 0.2px;
     }
 
-    /* Блок с рамкой и датой внутри */
+    /* Овал с датой внутри */
     .frame-block {
       position: relative;
       display: inline-block;
@@ -220,7 +223,95 @@
       text-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
     }
 
-    /* Сообщение об ошибке загрузки */
+    /* ===== ТРЕТИЙ БЛОК (МЕСТО ПРОВЕДЕНИЯ) ===== */
+    .venue-block {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      max-width: 1100px;
+      width: 100%;
+      margin-top: 8px;
+    }
+
+    .venue-photo-wrap {
+      flex: 1 1 320px;
+      max-width: 520px;
+      line-height: 0;
+    }
+
+    .venue-photo {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .venue-info {
+      flex: 1 1 320px;
+      max-width: 520px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 24px;
+    }
+
+    .venue-address {
+      color: #DBE586;
+      font-family: 'Comfortaa', Arial, sans-serif;
+      font-weight: 700;
+      font-size: clamp(18px, 2.1vw, 24px);
+      line-height: 1.5;
+      letter-spacing: 0.2px;
+    }
+
+    .venue-address .city {
+      display: block;
+      font-family: 'Woodstick', Arial, sans-serif;
+      font-size: clamp(26px, 3.4vw, 38px);
+      font-weight: normal;
+      margin-bottom: 6px;
+      letter-spacing: 1px;
+    }
+
+    .venue-button {
+      display: inline-block;
+      padding: 14px 30px;
+      background-color: #DBE586;
+      color: #DB1374;
+      font-family: 'Woodstick', Arial, sans-serif;
+      font-size: clamp(16px, 2vw, 22px);
+      text-decoration: none;
+      border-radius: 40px;
+      border: 0;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      letter-spacing: 0.5px;
+    }
+
+    .venue-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .venue-button:active {
+      transform: translateY(0);
+    }
+
+    @media (max-width: 760px) {
+      .venue-block {
+        flex-direction: column;
+      }
+
+      .venue-info {
+        text-align: center;
+        align-items: center;
+      }
+    }
+
+    /* ===== СООБЩЕНИЕ ОБ ОШИБКЕ ЗАГРУЗКИ ===== */
     .error-message {
       display: none;
       position: fixed;
@@ -267,34 +358,64 @@
   </section>
 
   <!-- ВТОРОЙ БЛОК: ПРИГЛАШЕНИЕ -->
-  <section class="section2" id="inviteBlock">
-    <h2 class="invite-title">Дорогие гости!</h2>
-    <div class="invite-text">
+  <section class="section2">
+    <h2 class="invite-title reveal">Дорогие гости</h2>
+    <div class="invite-text reveal" style="transition-delay: 0.1s">
       <p>С радостью приглашаем вас разделить с нами самый счастливый день нашей жизни — день нашей свадьбы.</p>
     </div>
 
-    <!-- Рамка с датой внутри -->
-    <div class="frame-block">
+    <!-- Овал с датой внутри -->
+    <div class="frame-block reveal" style="transition-delay: 0.25s">
       <img
         class="frame-img"
-        src="рамка.png"
-        alt="Рамка"
+        src="овал.png"
+        alt="Овал"
       >
       <div class="frame-date">18.08.2027</div>
     </div>
   </section>
 
+  <!-- ТРЕТИЙ БЛОК: МЕСТО ПРОВЕДЕНИЯ -->
+  <section class="section3">
+    <h2 class="invite-title reveal">Место проведения</h2>
+
+    <div class="venue-block">
+      <div class="venue-photo-wrap reveal" style="transition-delay: 0.15s">
+        <img
+          class="venue-photo"
+          src="банкет.png"
+          alt="Банкетный зал"
+        >
+      </div>
+
+      <div class="venue-info reveal" style="transition-delay: 0.3s">
+        <div class="venue-address">
+          <span class="city">г. Москва</span>
+          ул. Примерная, д. 1,<br>
+          банкетный зал «Название»
+        </div>
+
+        <a
+          class="venue-button"
+          href="https://yandex.ru/maps/?text=Москва%20улица%20Примерная%201"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Показать на карте</a>
+      </div>
+    </div>
+  </section>
+
   <div class="error-message" id="errorMessage">
-    Не удалось загрузить изображение. Проверьте, что файл «1.png»
-    (или «Детская вырезка с лаймовыми сердечками.png») находится рядом
-    с index.html и имя файла совпадает точно.
+    Не удалось загрузить изображение. Проверьте, что файлы «1.png»,
+    «овал.png», «банкет.png» и «ofont.ru_Woodstick.ttf» лежат рядом
+    с index.html.
   </div>
 
   <script>
     const photo = document.getElementById('mainPhoto');
     const errorMessage = document.getElementById('errorMessage');
-    const inviteBlock = document.getElementById('inviteBlock');
 
+    // Обработка главного фото первого экрана
     photo.addEventListener('load', () => {
       photo.classList.add('is-visible');
       errorMessage.classList.remove('is-visible');
@@ -309,7 +430,9 @@
       photo.classList.add('is-visible');
     }
 
-    // Появление второго блока при прокрутке
+    // Появление всех .reveal-элементов при прокрутке
+    const revealEls = document.querySelectorAll('.reveal');
+
     if ('IntersectionObserver' in window) {
       const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
@@ -318,11 +441,12 @@
             observer.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.2 });
+      }, { threshold: 0.15 });
 
-      observer.observe(inviteBlock);
+      revealEls.forEach(el => observer.observe(el));
     } else {
-      inviteBlock.classList.add('is-visible');
+      // Фолбэк для старых браузеров
+      revealEls.forEach(el => el.classList.add('is-visible'));
     }
   </script>
 
