@@ -158,7 +158,8 @@
     .section2,
     .section3,
     .section4,
-    .section5 {
+    .section5,
+    .section6 {
       width: 100%;
       padding: 40px 24px 50px;
       display: flex;
@@ -168,19 +169,10 @@
       text-align: center;
     }
 
-    .section3 {
-      padding-top: 20px;
-    }
-
-    .section4 {
-      padding-top: 20px;
-      padding-bottom: 60px;
-    }
-
-    .section5 {
-      padding-top: 20px;
-      padding-bottom: 80px;
-    }
+    .section3 { padding-top: 20px; }
+    .section4 { padding-top: 20px; padding-bottom: 60px; }
+    .section5 { padding-top: 20px; padding-bottom: 40px; }
+    .section6 { padding-top: 20px; padding-bottom: 90px; }
 
     .invite-title {
       color: #DBE586;
@@ -203,7 +195,6 @@
       letter-spacing: 0.2px;
     }
 
-    /* Овал с датой внутри */
     .frame-block {
       position: relative;
       display: inline-block;
@@ -238,7 +229,7 @@
       pointer-events: none;
     }
 
-    /* ===== ТРЕТИЙ БЛОК: ФОТО СЛЕВА / ТЕКСТ СПРАВА ===== */
+    /* ===== ТРЕТИЙ БЛОК: МЕСТО ПРОВЕДЕНИЯ ===== */
     .venue-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -311,16 +302,16 @@
       transform: translateY(0);
     }
 
-    /* ===== ЧЕТВЁРТЫЙ БЛОК: ТАЙМИНГ (УВЕЛИЧЕН) ===== */
+    /* ===== ЧЕТВЁРТЫЙ БЛОК: ТАЙМИНГ ===== */
     .timing-frame {
       position: relative;
       width: 100%;
-      max-width: 920px;              /* было 760px — растянули */
+      max-width: 920px;
       background-image: url('рамка.png');
       background-size: 100% 100%;
       background-repeat: no-repeat;
       background-position: center;
-      padding: 8% 11%;               /* чуть больше внутри */
+      padding: 8% 11%;
       box-sizing: border-box;
     }
 
@@ -376,12 +367,11 @@
       max-width: 760px;
     }
 
-    /* Квадратик с обводкой в цвет (маркерный стиль) */
     .dress-swatch {
       width: clamp(56px, 9vw, 92px);
       height: clamp(56px, 9vw, 92px);
       border-radius: 12px;
-      border: 5px solid currentColor;       /* обводка в цвет квадрата */
+      border: 5px solid currentColor;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
       transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
@@ -391,19 +381,148 @@
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
     }
 
-    /* 5 ярких цветов палитры */
-    .swatch-1 { color: #DB1374; background-color: #DB1374; }
-    .swatch-2 { color: #DBE586; background-color: #DBE586; }
-    .swatch-3 { color: #FFB347; background-color: #FFB347; }
-    .swatch-4 { color: #FFE66D; background-color: #FFE66D; }
-    .swatch-5 { color: #7B68EE; background-color: #7B68EE; }
+    /* 5 ярких цветов (розовый заменён на бирюзовый) */
+    .swatch-1 { color: #2EC4B6; background-color: #2EC4B6; } /* бирюзовый */
+    .swatch-2 { color: #DBE586; background-color: #DBE586; } /* лайм */
+    .swatch-3 { color: #FFB347; background-color: #FFB347; } /* оранжевый */
+    .swatch-4 { color: #FFE66D; background-color: #FFE66D; } /* жёлтый */
+    .swatch-5 { color: #7B68EE; background-color: #7B68EE; } /* фиолетовый */
+
+    /* ===== ШЕСТОЙ БЛОК: ПОЖЕЛАНИЯ ===== */
+    .wishes-text {
+      color: #DBE586;
+      font-family: 'Comfortaa', Arial, sans-serif;
+      font-weight: 700;
+      font-size: clamp(16px, 1.9vw, 22px);
+      line-height: 1.55;
+      max-width: 720px;
+      letter-spacing: 0.2px;
+      margin-bottom: 28px;
+    }
+
+    .wishes-button {
+      display: inline-block;
+      padding: 14px 34px;
+      background-color: #DBE586;
+      color: #DB1374;
+      font-family: 'Woodstick', Arial, sans-serif;
+      font-size: clamp(16px, 2vw, 24px);
+      text-decoration: none;
+      border-radius: 40px;
+      border: 0;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      letter-spacing: 0.5px;
+    }
+
+    .wishes-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .wishes-button:active {
+      transform: translateY(0);
+    }
+
+    /* ===== МОДАЛЬНОЕ ОКНО ===== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    .modal-overlay.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal {
+      position: relative;
+      background-color: #DB1374;
+      border: 3px solid #DBE586;
+      border-radius: 24px;
+      padding: 48px 32px 40px;
+      max-width: 620px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      text-align: center;
+      transform: translateY(30px) scale(0.96);
+      transition: transform 0.4s ease;
+    }
+
+    .modal-overlay.is-open .modal {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 18px;
+      background: transparent;
+      border: 0;
+      color: #DBE586;
+      font-family: Arial, sans-serif;
+      font-size: 30px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 4px 10px;
+      border-radius: 50%;
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .modal-close:hover {
+      transform: rotate(90deg);
+      background: rgba(219, 229, 134, 0.15);
+    }
+
+    .modal-title {
+      color: #DBE586;
+      font-family: 'Woodstick', Arial, sans-serif;
+      font-size: clamp(28px, 4.5vw, 44px);
+      line-height: 1.1;
+      letter-spacing: 1px;
+      margin-bottom: 24px;
+    }
+
+    .modal-text {
+      color: #DBE586;
+      font-family: 'Comfortaa', Arial, sans-serif;
+      font-weight: 600;
+      font-size: clamp(14px, 1.7vw, 18px);
+      line-height: 1.55;
+      text-align: left;
+      letter-spacing: 0.2px;
+    }
+
+    .modal-text p + p {
+      margin-top: 16px;
+    }
+
+    .modal-text .subhead {
+      display: block;
+      font-family: 'Woodstick', Arial, sans-serif;
+      font-size: clamp(20px, 2.6vw, 26px);
+      margin-bottom: 4px;
+      letter-spacing: 0.5px;
+    }
 
     /* ===== МОБИЛЬНАЯ АДАПТАЦИЯ ===== */
     @media (max-width: 760px) {
       .section2,
       .section3,
       .section4,
-      .section5 {
+      .section5,
+      .section6 {
         padding: 30px 12px 40px;
       }
 
@@ -423,9 +542,7 @@
         line-height: 1.4;
       }
 
-      .venue-address .city {
-        font-size: 18px;
-      }
+      .venue-address .city { font-size: 18px; }
 
       .venue-button {
         padding: 8px 14px;
@@ -433,49 +550,42 @@
         border-radius: 30px;
       }
 
-      .invite-title {
-        font-size: 26px;
-      }
+      .invite-title { font-size: 26px; }
 
       .invite-text {
         font-size: 15px;
         padding: 0 8px;
       }
 
-      .frame-img {
-        max-height: 40vh;
-      }
+      .frame-img { max-height: 40vh; }
 
       .frame-date {
         font-size: clamp(32px, 10vw, 56px);
         letter-spacing: 2px;
       }
 
-      /* Тайминг на мобильном */
-      .timing-frame {
-        padding: 10% 12%;
-      }
+      .timing-frame { padding: 10% 12%; }
 
       .timing-time {
         font-size: clamp(15px, 4.4vw, 19px);
         letter-spacing: 0;
       }
 
-      .timing-desc {
-        font-size: 12px;
+      .timing-desc { font-size: 12px; }
+
+      .timing-list { gap: 14px; }
+
+      .dress-text { font-size: 14px; }
+      .dress-palette { gap: 12px; }
+
+      .wishes-text { font-size: 14px; }
+      .wishes-button {
+        padding: 12px 26px;
+        font-size: 16px;
       }
 
-      .timing-list {
-        gap: 14px;
-      }
-
-      /* Дресс-код на мобильном */
-      .dress-text {
-        font-size: 14px;
-      }
-
-      .dress-palette {
-        gap: 12px;
+      .modal {
+        padding: 40px 20px 30px;
       }
     }
 
@@ -497,9 +607,7 @@
       z-index: 10;
     }
 
-    .error-message.is-visible {
-      display: block;
-    }
+    .error-message.is-visible { display: block; }
   </style>
 </head>
 <body>
@@ -533,11 +641,7 @@
     </div>
 
     <div class="frame-block reveal" style="transition-delay: 0.3s">
-      <img
-        class="frame-img"
-        src="овал.png"
-        alt="Овал"
-      >
+      <img class="frame-img" src="овал.png" alt="Овал">
       <div class="frame-date">18.08.2027</div>
     </div>
   </section>
@@ -548,11 +652,7 @@
 
     <div class="venue-grid">
       <div class="venue-photo-wrap reveal" style="transition-delay: 0.15s">
-        <img
-          class="venue-photo"
-          src="зал.png"
-          alt="Банкетный зал"
-        >
+        <img class="venue-photo" src="зал.png" alt="Банкетный зал">
       </div>
 
       <div class="venue-info reveal" style="transition-delay: 0.3s">
@@ -578,32 +678,26 @@
 
     <div class="timing-frame reveal" style="transition-delay: 0.15s">
       <div class="timing-list">
-
         <div class="timing-item">
           <div class="timing-time">14:00 — Роспись в ЗАГСе</div>
           <div class="timing-desc">Торжественная церемония бракосочетания</div>
         </div>
-
         <div class="timing-item">
           <div class="timing-time">15:00 — Фотосессия</div>
           <div class="timing-desc">Прогулка и памятные кадры с гостями</div>
         </div>
-
         <div class="timing-item">
           <div class="timing-time">16:00 — Сбор гостей</div>
           <div class="timing-desc">Встреча гостей и welcome-напитки</div>
         </div>
-
         <div class="timing-item">
           <div class="timing-time">17:00 — Банкет</div>
           <div class="timing-desc">Праздничный ужин, поздравления и танцы</div>
         </div>
-
         <div class="timing-item">
           <div class="timing-time">22:00 — Завершение вечера</div>
           <div class="timing-desc">Финальный танец и сладкий стол</div>
         </div>
-
       </div>
     </div>
   </section>
@@ -625,6 +719,49 @@
     </div>
   </section>
 
+  <!-- ШЕСТОЙ БЛОК: ПОЖЕЛАНИЯ -->
+  <section class="section6">
+    <h2 class="invite-title reveal">Пожелания</h2>
+
+    <div class="wishes-text reveal" style="transition-delay: 0.15s">
+      <p>Мы подготовили для вас несколько важных деталей, которые помогут сделать этот день удобным и радостным для всех. Нажмите на кнопку — и вы всё узнаете.</p>
+    </div>
+
+    <button class="wishes-button reveal" style="transition-delay: 0.3s" id="openModal">
+      Открыть
+    </button>
+  </section>
+
+  <!-- МОДАЛЬНОЕ ОКНО -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="closeModal" aria-label="Закрыть">×</button>
+      <h2 class="modal-title" id="modalTitle">Важные детали</h2>
+
+      <div class="modal-text">
+        <p>
+          <span class="subhead">Подарки</span>
+          Мы будем рады, если вы решите порадовать нас не букетом, а вкладом в нашу общую мечту — свадебное путешествие. Но главный подарок для нас — ваше присутствие.
+        </p>
+
+        <p>
+          <span class="subhead">Дети</span>
+          Мы очень любим детей, но формат праздника рассчитан на взрослых. Будем благодарны, если вы найдёте возможность оставить малышей дома — так вечер пройдёт спокойнее для всех.
+        </p>
+
+        <p>
+          <span class="subhead">Цветы</span>
+          Если хотите подарить цветы — отдайте предпочтение живым композициям в лаймовых, бирюзовых и солнечных оттенках. Они отлично впишутся в атмосферу нашего дня.
+        </p>
+
+        <p>
+          <span class="subhead">Тосты и сюрпризы</span>
+          Если вы готовите творческий номер или необычное поздравление — заранее сообщите нам, чтобы мы могли учесть это в программе вечера.
+        </p>
+      </div>
+    </div>
+  </div>
+
   <div class="error-message" id="errorMessage">
     Не удалось загрузить изображение. Проверьте, что файлы «1.png»,
     «овал.png», «зал.png», «рамка.png» и «ofont.ru_Woodstick.ttf»
@@ -632,6 +769,7 @@
   </div>
 
   <script>
+    /* ===== ГЛАВНОЕ ФОТО ===== */
     const photo = document.getElementById('mainPhoto');
     const errorMessage = document.getElementById('errorMessage');
 
@@ -649,6 +787,7 @@
       photo.classList.add('is-visible');
     }
 
+    /* ===== АНИМАЦИЯ ПОЯВЛЕНИЯ ПРИ ПРОКРУТКЕ ===== */
     const revealEls = document.querySelectorAll('.reveal');
 
     if ('IntersectionObserver' in window) {
@@ -668,6 +807,38 @@
     } else {
       revealEls.forEach(el => el.classList.add('is-visible'));
     }
+
+    /* ===== МОДАЛЬНОЕ ОКНО ===== */
+    const openModalBtn = document.getElementById('openModal');
+    const closeModalBtn = document.getElementById('closeModal');
+    const modalOverlay = document.getElementById('modalOverlay');
+
+    function openModal() {
+      modalOverlay.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      modalOverlay.classList.remove('is-open');
+      document.body.style.overflow = '';
+    }
+
+    openModalBtn.addEventListener('click', openModal);
+    closeModalBtn.addEventListener('click', closeModal);
+
+    // Клик по фону — закрыть
+    modalOverlay.addEventListener('click', (e) => {
+      if (e.target === modalOverlay) {
+        closeModal();
+      }
+    });
+
+    // Esc — закрыть
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modalOverlay.classList.contains('is-open')) {
+        closeModal();
+      }
+    });
   </script>
 
 </body>
