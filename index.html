@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Мы женимся! — Артём и Яна</title>
 
-  <!-- Google Fonts: Comfortaa -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@600;700&display=swap" rel="stylesheet">
@@ -19,17 +18,9 @@
       font-display: swap;
     }
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
-    html,
-    body {
-      width: 100%;
-      min-height: 100%;
-    }
+    html, body { width: 100%; min-height: 100%; }
 
     body {
       background-color: #DB1374;
@@ -39,17 +30,59 @@
       color: #DBE586;
     }
 
-    /* ===== УНИВЕРСАЛЬНАЯ АНИМАЦИЯ ПОЯВЛЕНИЯ ===== */
+    /* ===== АНИМАЦИИ ===== */
+    /* Кнопки — снизу вверх */
     .reveal {
       opacity: 0;
       transform: translateY(40px);
       transition: opacity 0.9s ease, transform 0.9s ease;
       will-change: opacity, transform;
     }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
 
-    .reveal.is-visible {
-      opacity: 1;
-      transform: translateY(0);
+    /* Текст — слева направо */
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-70px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+      will-change: opacity, transform;
+    }
+    .reveal-left.is-visible { opacity: 1; transform: translateX(0); }
+
+    /* Текст — справа налево */
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(70px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+      will-change: opacity, transform;
+    }
+    .reveal-right.is-visible { opacity: 1; transform: translateX(0); }
+
+    /* Фото — плавное появление + потряхивание */
+    .reveal-photo {
+      opacity: 0;
+      transform: scale(0.9);
+      transform-origin: center center;
+    }
+    .reveal-photo.is-visible {
+      animation: photoIn 0.7s ease-out forwards;
+    }
+    .reveal-photo.is-visible > img {
+      animation: photoShake 2.5s ease-in-out 0.7s infinite;
+    }
+    /* Случай с фоном-картинкой (тайминг) — трясём весь блок */
+    .timing-frame.reveal-photo.is-visible {
+      animation: photoIn 0.7s ease-out forwards, photoShake 2.5s ease-in-out 0.7s infinite;
+    }
+
+    @keyframes photoIn {
+      0% { opacity: 0; transform: scale(0.9); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes photoShake {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      25% { transform: scale(1.02) rotate(-1.2deg); }
+      75% { transform: scale(1.02) rotate(1.2deg); }
     }
 
     /* ===== ПЕРВЫЙ ЭКРАН ===== */
@@ -79,18 +112,11 @@
       letter-spacing: 1px;
       text-align: center;
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-
       opacity: 0;
       transform: translateX(-60px);
       animation: slideInLeft 0.9s ease-out 0.4s forwards;
     }
-
-    @keyframes slideInLeft {
-      to {
-        opacity: 1;
-        transform: translateX(0);
-      }
-    }
+    @keyframes slideInLeft { to { opacity: 1; transform: translateX(0); } }
 
     .photo-block {
       position: absolute;
@@ -107,15 +133,10 @@
       width: auto;
       height: auto;
       display: block;
-
       opacity: 0;
-      transform: scale(0.98);
-      transition: opacity 0.6s ease, transform 0.6s ease;
     }
-
     .photo.is-visible {
-      opacity: 1;
-      transform: scale(1);
+      animation: photoIn 0.7s ease-out forwards, photoShake 2.5s ease-in-out 0.7s infinite;
     }
 
     .bottom-text {
@@ -142,17 +163,10 @@
       transform: translateX(50px);
       animation: slideInRight 0.7s ease-out forwards;
     }
-
     .name-1 { animation-delay: 1.4s; }
     .name-2 { animation-delay: 1.7s; }
     .name-3 { animation-delay: 2.0s; }
-
-    @keyframes slideInRight {
-      to {
-        opacity: 1;
-        transform: translateX(0);
-      }
-    }
+    @keyframes slideInRight { to { opacity: 1; transform: translateX(0); } }
 
     /* ===== ОБЩИЕ СТИЛИ СЕКЦИЙ ===== */
     .section2,
@@ -161,7 +175,8 @@
     .section5,
     .section6,
     .section7,
-    .section8 {
+    .section8,
+    .section9 {
       width: 100%;
       padding: 40px 24px 50px;
       display: flex;
@@ -175,18 +190,9 @@
     .section4 { padding-top: 20px; padding-bottom: 60px; }
     .section5 { padding-top: 20px; padding-bottom: 40px; }
     .section6 { padding-top: 20px; padding-bottom: 40px; }
-
-    .section7 {
-      padding-top: 70px;
-      padding-bottom: 60px;
-    }
-
-    .section8 {
-      padding-top: 20px;
-      padding-bottom: 100px;
-      padding-left: 24px;      /* одинаковые отступы слева/справа */
-      padding-right: 24px;
-    }
+    .section7 { padding-top: 70px; padding-bottom: 60px; }
+    .section8 { padding-top: 20px; padding-bottom: 100px; padding-left: 24px; padding-right: 24px; }
+    .section9 { padding-top: 20px; padding-bottom: 40px; padding-left: 24px; padding-right: 24px; }
 
     .invite-title {
       color: #DBE586;
@@ -198,7 +204,7 @@
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
     }
 
-    /* ===== ВТОРОЙ БЛОК (ПРИГЛАШЕНИЕ) ===== */
+    /* ===== ВТОРОЙ БЛОК ===== */
     .invite-text {
       color: #DBE586;
       font-family: 'Comfortaa', Arial, sans-serif;
@@ -243,7 +249,7 @@
       pointer-events: none;
     }
 
-    /* ===== ТРЕТИЙ БЛОК: МЕСТО ПРОВЕДЕНИЯ ===== */
+    /* ===== ТРЕТИЙ БЛОК ===== */
     .venue-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -253,16 +259,9 @@
       width: 100%;
     }
 
-    .venue-photo-wrap {
-      line-height: 0;
-      width: 100%;
-    }
+    .venue-photo-wrap { line-height: 0; width: 100%; }
 
-    .venue-photo {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
+    .venue-photo { width: 100%; height: auto; display: block; }
 
     .venue-info {
       text-align: left;
@@ -306,14 +305,9 @@
       letter-spacing: 0.5px;
       text-align: center;
     }
-
     .venue-button:hover {
       transform: translateY(-2px);
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
-    }
-
-    .venue-button:active {
-      transform: translateY(0);
     }
 
     /* ===== ЧЕТВЁРТЫЙ БЛОК: ТАЙМИНГ ===== */
@@ -361,7 +355,7 @@
       max-width: 92%;
     }
 
-    /* ===== ПЯТЫЙ БЛОК: ДРЕСС-КОД ===== */
+    /* ===== ПЯТЫЙ БЛОК ===== */
     .dress-text {
       color: #DBE586;
       font-family: 'Comfortaa', Arial, sans-serif;
@@ -389,7 +383,6 @@
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
       transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
-
     .dress-swatch:hover {
       transform: translateY(-4px) scale(1.05);
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
@@ -408,13 +401,9 @@
       line-height: 0;
     }
 
-    .dress-image {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
+    .dress-image { width: 100%; height: auto; display: block; }
 
-    /* ===== ШЕСТОЙ БЛОК: ПОЖЕЛАНИЯ ===== */
+    /* ===== ШЕСТОЙ БЛОК ===== */
     .wishes-text {
       color: #DBE586;
       font-family: 'Comfortaa', Arial, sans-serif;
@@ -441,17 +430,12 @@
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
       letter-spacing: 0.5px;
     }
-
     .wishes-button:hover {
       transform: translateY(-2px);
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
     }
 
-    .wishes-button:active {
-      transform: translateY(0);
-    }
-
-    /* ===== ПОЛОСА ПРОКРУТКИ С ДАТОЙ ===== */
+    /* ===== ЛЕНТА ===== */
     .marquee {
       width: 100%;
       overflow: hidden;
@@ -496,7 +480,7 @@
       to { transform: translateX(-50%); }
     }
 
-    /* ===== СЕДЬМОЙ БЛОК: АНКЕТА ГОСТЯ ===== */
+    /* ===== СЕДЬМОЙ БЛОК: АНКЕТА ===== */
     .survey-block {
       position: relative;
       width: 100%;
@@ -565,9 +549,7 @@
     }
 
     .survey-input::placeholder,
-    .survey-textarea::placeholder {
-      color: rgba(219, 19, 116, 0.55);
-    }
+    .survey-textarea::placeholder { color: rgba(219, 19, 116, 0.55); }
 
     .survey-input:focus,
     .survey-textarea:focus {
@@ -575,10 +557,7 @@
       box-shadow: 0 0 0 3px rgba(219, 229, 134, 0.4);
     }
 
-    .survey-textarea {
-      resize: vertical;
-      min-height: 78px;
-    }
+    .survey-textarea { resize: vertical; min-height: 78px; }
 
     .survey-options {
       display: flex;
@@ -621,14 +600,9 @@
       letter-spacing: 0.5px;
       margin-top: 6px;
     }
-
     .survey-submit:hover {
       transform: translateY(-2px);
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
-    }
-
-    .survey-submit:active {
-      transform: translateY(0);
     }
 
     .survey-thanks {
@@ -640,10 +614,7 @@
       line-height: 1.3;
       letter-spacing: 0.5px;
     }
-
-    .survey-thanks.is-visible {
-      display: block;
-    }
+    .survey-thanks.is-visible { display: block; }
 
     /* ===== ВОСЬМОЙ БЛОК: КОНТАКТЫ ===== */
     .contacts-intro {
@@ -658,14 +629,13 @@
       letter-spacing: 0.2px;
     }
 
-    /* Два прямоугольника в одну строку: слева невеста, справа жених */
     .contacts-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 16px;                       /* небольшой отступ по центру */
+      gap: 16px;
       max-width: 720px;
       width: 100%;
-      margin: 0 auto;                  /* центрирование — равные отступы слева и справа */
+      margin: 0 auto;
       align-items: stretch;
     }
 
@@ -683,7 +653,6 @@
       text-decoration: none;
       transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
-
     .contact-card:hover {
       transform: translateY(-4px);
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
@@ -705,7 +674,6 @@
       color: #DB1374;
     }
 
-    /* Телефон и Telegram — малиновые, без подчёркивания */
     .contact-phone,
     .contact-tg {
       font-family: 'Comfortaa', Arial, sans-serif;
@@ -716,14 +684,23 @@
       text-decoration: none;
       white-space: nowrap;
     }
-
     .contact-phone:hover,
-    .contact-tg:hover {
-      text-decoration: underline;
+    .contact-tg:hover { text-decoration: underline; }
+
+    .contact-tg { opacity: 0.85; }
+
+    /* ===== ДЕВЯТЫЙ БЛОК: ПАРА.png ===== */
+    .pair-photo-wrap {
+      max-width: 720px;
+      width: 100%;
+      line-height: 0;
+      margin: 0 auto;
     }
 
-    .contact-tg {
-      opacity: 0.85;
+    .pair-photo {
+      width: 100%;
+      height: auto;
+      display: block;
     }
 
     /* ===== МОДАЛЬНОЕ ОКНО ===== */
@@ -740,11 +717,7 @@
       visibility: hidden;
       transition: opacity 0.35s ease, visibility 0.35s ease;
     }
-
-    .modal-overlay.is-open {
-      opacity: 1;
-      visibility: visible;
-    }
+    .modal-overlay.is-open { opacity: 1; visibility: visible; }
 
     .modal {
       position: relative;
@@ -760,10 +733,7 @@
       transform: translateY(30px) scale(0.96);
       transition: transform 0.4s ease;
     }
-
-    .modal-overlay.is-open .modal {
-      transform: translateY(0) scale(1);
-    }
+    .modal-overlay.is-open .modal { transform: translateY(0) scale(1); }
 
     .modal-close {
       position: absolute;
@@ -780,7 +750,6 @@
       border-radius: 50%;
       transition: transform 0.25s ease, background 0.25s ease;
     }
-
     .modal-close:hover {
       transform: rotate(90deg);
       background: rgba(219, 229, 134, 0.15);
@@ -804,7 +773,6 @@
       text-align: left;
       letter-spacing: 0.2px;
     }
-
     .modal-text p + p { margin-top: 16px; }
 
     .modal-text .subhead {
@@ -817,66 +785,27 @@
 
     /* ===== МОБИЛЬНАЯ АДАПТАЦИЯ ===== */
     @media (max-width: 760px) {
-      .section2,
-      .section3,
-      .section4,
-      .section5,
-      .section6,
-      .section7,
-      .section8 {
-        padding: 30px 16px 40px;     /* одинаковые 16px слева/справа */
+      .section2, .section3, .section4, .section5, .section6,
+      .section7, .section8, .section9 {
+        padding: 30px 16px 40px;
       }
+      .section7 { padding-top: 50px; padding-bottom: 50px; }
+      .section8 { padding-top: 20px; padding-bottom: 70px; padding-left: 16px; padding-right: 16px; }
+      .section9 { padding-top: 10px; padding-bottom: 30px; padding-left: 16px; padding-right: 16px; }
 
-      .section7 {
-        padding-top: 50px;
-        padding-bottom: 50px;
-      }
-
-      .section8 {
-        padding-top: 20px;
-        padding-bottom: 70px;
-        padding-left: 16px;
-        padding-right: 16px;
-      }
-
-      .venue-grid {
-        gap: 14px;
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .venue-info {
-        gap: 12px;
-        align-items: flex-start;
-        text-align: left;
-      }
-
+      .venue-grid { gap: 14px; grid-template-columns: 1fr 1fr; }
+      .venue-info { gap: 12px; align-items: flex-start; text-align: left; }
       .venue-address { font-size: 13px; line-height: 1.4; }
       .venue-address .city { font-size: 18px; }
-
-      .venue-button {
-        padding: 8px 14px;
-        font-size: 13px;
-        border-radius: 30px;
-      }
+      .venue-button { padding: 8px 14px; font-size: 13px; border-radius: 30px; }
 
       .invite-title { font-size: 26px; }
-
       .invite-text { font-size: 15px; padding: 0 8px; }
-
       .frame-img { max-height: 40vh; }
-
-      .frame-date {
-        font-size: clamp(32px, 10vw, 56px);
-        letter-spacing: 2px;
-      }
+      .frame-date { font-size: clamp(32px, 10vw, 56px); letter-spacing: 2px; }
 
       .timing-frame { padding: 10% 12%; }
-
-      .timing-time {
-        font-size: clamp(15px, 4.4vw, 19px);
-        letter-spacing: 0;
-      }
-
+      .timing-time { font-size: clamp(15px, 4.4vw, 19px); letter-spacing: 0; }
       .timing-desc { font-size: 12px; }
       .timing-list { gap: 14px; }
 
@@ -885,10 +814,7 @@
       .dress-image-wrap { margin-top: 26px; }
 
       .wishes-text { font-size: 14px; }
-      .wishes-button {
-        padding: 12px 26px;
-        font-size: 16px;
-      }
+      .wishes-button { padding: 12px 26px; font-size: 16px; }
 
       .marquee { padding: 12px 0; }
       .marquee-group { gap: 40px; padding-right: 40px; }
@@ -896,15 +822,12 @@
       .marquee-group .heart { font-size: 20px; }
 
       .survey-intro { font-size: 14px; margin-bottom: 22px; }
-
       .survey-label { font-size: 14px; }
-      .survey-input,
-      .survey-textarea { font-size: 12px; padding: 8px 10px; }
+      .survey-input, .survey-textarea { font-size: 12px; padding: 8px 10px; }
       .survey-option { font-size: 12px; }
       .survey-option input { width: 16px; height: 16px; }
       .survey-submit { font-size: 15px; padding: 10px 22px; }
 
-      /* Контакты на мобильном — остаются в 2 колонки, прямоугольные */
       .contacts-intro { font-size: 13px; margin-bottom: 22px; }
       .contacts-grid { gap: 10px; }
       .contact-card { padding: 18px 10px; gap: 6px; border-radius: 14px; }
@@ -933,7 +856,6 @@
       text-align: center;
       z-index: 10;
     }
-
     .error-message.is-visible { display: block; }
   </style>
 </head>
@@ -962,12 +884,12 @@
 
   <!-- ВТОРОЙ БЛОК: ПРИГЛАШЕНИЕ -->
   <section class="section2">
-    <h2 class="invite-title reveal">Дорогие гости</h2>
-    <div class="invite-text reveal" style="transition-delay: 0.15s">
+    <h2 class="invite-title reveal-left">Дорогие гости</h2>
+    <div class="invite-text reveal-right" style="transition-delay: 0.15s">
       <p>С радостью приглашаем вас разделить с нами самый счастливый день нашей жизни — день нашей свадьбы.</p>
     </div>
 
-    <div class="frame-block reveal" style="transition-delay: 0.3s">
+    <div class="frame-block reveal-photo">
       <img class="frame-img" src="овал.png" alt="Овал">
       <div class="frame-date">18.08.2027</div>
     </div>
@@ -975,22 +897,23 @@
 
   <!-- ТРЕТИЙ БЛОК: МЕСТО ПРОВЕДЕНИЯ -->
   <section class="section3">
-    <h2 class="invite-title reveal">Место проведения</h2>
+    <h2 class="invite-title reveal-left">Место проведения</h2>
 
     <div class="venue-grid">
-      <div class="venue-photo-wrap reveal" style="transition-delay: 0.15s">
+      <div class="venue-photo-wrap reveal-photo">
         <img class="venue-photo" src="зал.png" alt="Банкетный зал">
       </div>
 
-      <div class="venue-info reveal" style="transition-delay: 0.3s">
-        <div class="venue-address">
+      <div class="venue-info">
+        <div class="venue-address reveal-right" style="transition-delay: 0.1s">
           <span class="city">г. Москва</span>
           ул. Примерная, д. 1,<br>
           банкетный зал «Название»
         </div>
 
         <a
-          class="venue-button"
+          class="venue-button reveal"
+          style="transition-delay: 0.25s"
           href="https://yandex.ru/maps/?text=Москва%20улица%20Примерная%201"
           target="_blank"
           rel="noopener noreferrer"
@@ -1001,9 +924,9 @@
 
   <!-- ЧЕТВЁРТЫЙ БЛОК: ТАЙМИНГ -->
   <section class="section4">
-    <h2 class="invite-title reveal">Тайминг</h2>
+    <h2 class="invite-title reveal-left">Тайминг</h2>
 
-    <div class="timing-frame reveal" style="transition-delay: 0.15s">
+    <div class="timing-frame reveal-photo">
       <div class="timing-list">
         <div class="timing-item">
           <div class="timing-time">14:00 — Роспись в ЗАГСе</div>
@@ -1031,13 +954,13 @@
 
   <!-- ПЯТЫЙ БЛОК: ДРЕСС-КОД -->
   <section class="section5">
-    <h2 class="invite-title reveal">Дресс-код</h2>
+    <h2 class="invite-title reveal-right">Дресс-код</h2>
 
-    <div class="dress-text reveal" style="transition-delay: 0.15s">
+    <div class="dress-text reveal-left" style="transition-delay: 0.15s">
       <p>Будем благодарны, если вы поддержите нашу цветовую палитру в своих нарядах — выбирайте яркие оттенки, которые гармонируют с настроением праздника.</p>
     </div>
 
-    <div class="dress-palette reveal" style="transition-delay: 0.3s">
+    <div class="dress-palette reveal" style="transition-delay: 0.25s">
       <div class="dress-swatch swatch-1"></div>
       <div class="dress-swatch swatch-2"></div>
       <div class="dress-swatch swatch-3"></div>
@@ -1045,25 +968,25 @@
       <div class="dress-swatch swatch-5"></div>
     </div>
 
-    <div class="dress-image-wrap reveal" style="transition-delay: 0.45s">
+    <div class="dress-image-wrap reveal-photo">
       <img class="dress-image" src="образы.png" alt="Образы гостей">
     </div>
   </section>
 
   <!-- ШЕСТОЙ БЛОК: ПОЖЕЛАНИЯ -->
   <section class="section6">
-    <h2 class="invite-title reveal">Пожелания</h2>
+    <h2 class="invite-title reveal-right">Пожелания</h2>
 
-    <div class="wishes-text reveal" style="transition-delay: 0.15s">
+    <div class="wishes-text reveal-left" style="transition-delay: 0.15s">
       <p>Мы подготовили для вас несколько важных деталей, которые помогут сделать этот день удобным и радостным для всех. Нажмите на кнопку — и вы всё узнаете.</p>
     </div>
 
-    <button class="wishes-button reveal" style="transition-delay: 0.3s" id="openModal">
+    <button class="wishes-button reveal" style="transition-delay: 0.25s" id="openModal">
       Открыть
     </button>
   </section>
 
-  <!-- ПОЛОСА ПРОКРУТКИ С ДАТОЙ -->
+  <!-- ЛЕНТА С ДАТОЙ -->
   <div class="marquee" aria-hidden="true">
     <div class="marquee-track">
       <div class="marquee-group">
@@ -1089,26 +1012,20 @@
     </div>
   </div>
 
-  <!-- СЕДЬМОЙ БЛОК: АНКЕТА ГОСТЯ -->
+  <!-- СЕДЬМОЙ БЛОК: АНКЕТА -->
   <section class="section7">
-    <div class="survey-block reveal">
-      <h2 class="invite-title" style="margin-bottom: 14px;">Анкета гостя</h2>
+    <div class="survey-block">
+      <h2 class="invite-title reveal-right" style="margin-bottom: 14px;">Анкета гостя</h2>
 
-      <div class="survey-intro">
+      <div class="survey-intro reveal-left">
         Пожалуйста, подтвердите своё присутствие до <span class="date">02.06.2027</span> — это поможет нам всё подготовить и сделать праздник удобным для каждого гостя.
       </div>
 
-      <form class="survey-form" id="surveyForm" novalidate>
+      <form class="survey-form reveal" id="surveyForm" novalidate style="transition-delay: 0.2s">
 
         <div class="survey-field">
           <div class="survey-label">1. Ваше имя и фамилия</div>
-          <input
-            type="text"
-            name="name"
-            class="survey-input"
-            placeholder="Иван Иванов"
-            autocomplete="name"
-          >
+          <input type="text" name="name" class="survey-input" placeholder="Иван Иванов" autocomplete="name">
         </div>
 
         <div class="survey-field">
@@ -1127,74 +1044,37 @@
 
         <div class="survey-field">
           <div class="survey-label">3. С кем вы придёте?</div>
-          <input
-            type="text"
-            name="company"
-            class="survey-input"
-            placeholder="Один(а) / в паре / с детьми"
-          >
+          <input type="text" name="company" class="survey-input" placeholder="Один(а) / в паре / с детьми">
         </div>
 
         <div class="survey-field">
           <div class="survey-label">4. Предпочтения по напиткам</div>
           <div class="survey-options">
-            <label class="survey-option">
-              <input type="checkbox" name="drinks" value="red-wine">
-              Красное вино
-            </label>
-            <label class="survey-option">
-              <input type="checkbox" name="drinks" value="white-wine">
-              Белое вино
-            </label>
-            <label class="survey-option">
-              <input type="checkbox" name="drinks" value="champagne">
-              Шампанское
-            </label>
-            <label class="survey-option">
-              <input type="checkbox" name="drinks" value="vodka">
-              Водка
-            </label>
-            <label class="survey-option">
-              <input type="checkbox" name="drinks" value="cognac">
-              Коньяк
-            </label>
-            <label class="survey-option">
-              <input type="checkbox" name="drinks" value="soft">
-              Безалкогольные
-            </label>
+            <label class="survey-option"><input type="checkbox" name="drinks" value="red-wine"> Красное вино</label>
+            <label class="survey-option"><input type="checkbox" name="drinks" value="white-wine"> Белое вино</label>
+            <label class="survey-option"><input type="checkbox" name="drinks" value="champagne"> Шампанское</label>
+            <label class="survey-option"><input type="checkbox" name="drinks" value="vodka"> Водка</label>
+            <label class="survey-option"><input type="checkbox" name="drinks" value="cognac"> Коньяк</label>
+            <label class="survey-option"><input type="checkbox" name="drinks" value="soft"> Безалкогольные</label>
           </div>
         </div>
 
         <div class="survey-field">
           <div class="survey-label">5. Аллергии или ограничения в еде</div>
-          <textarea
-            name="food"
-            class="survey-textarea"
-            placeholder="Например: вегетарианство, аллергия на орехи"
-          ></textarea>
+          <textarea name="food" class="survey-textarea" placeholder="Например: вегетарианство, аллергия на орехи"></textarea>
         </div>
 
         <div class="survey-field">
           <div class="survey-label">6. Нужен ли вам трансфер?</div>
           <div class="survey-options">
-            <label class="survey-option">
-              <input type="radio" name="transfer" value="yes">
-              Да
-            </label>
-            <label class="survey-option">
-              <input type="radio" name="transfer" value="no">
-              Нет
-            </label>
+            <label class="survey-option"><input type="radio" name="transfer" value="yes"> Да</label>
+            <label class="survey-option"><input type="radio" name="transfer" value="no"> Нет</label>
           </div>
         </div>
 
         <div class="survey-field">
           <div class="survey-label">7. Ваши пожелания молодожёнам</div>
-          <textarea
-            name="wishes"
-            class="survey-textarea"
-            placeholder="Несколько тёплых слов..."
-          ></textarea>
+          <textarea name="wishes" class="survey-textarea" placeholder="Несколько тёплых слов..."></textarea>
         </div>
 
         <button type="submit" class="survey-submit">Отправить</button>
@@ -1208,28 +1088,33 @@
 
   <!-- ВОСЬМОЙ БЛОК: КОНТАКТЫ -->
   <section class="section8">
-    <h2 class="invite-title reveal">Контакты</h2>
+    <h2 class="invite-title reveal-right">Контакты</h2>
 
-    <div class="contacts-intro reveal" style="transition-delay: 0.1s">
+    <div class="contacts-intro reveal-left">
       Если у вас возникнут вопросы — свяжитесь с нами в любой удобный момент, мы всегда на связи.
     </div>
 
     <div class="contacts-grid">
-      <!-- Невеста — слева -->
-      <div class="contact-card reveal" style="transition-delay: 0.2s">
+      <div class="contact-card reveal" style="transition-delay: 0.15s">
         <span class="contact-role">Невеста</span>
         <span class="contact-person-name">Яна</span>
         <a href="tel:+79001112233" class="contact-phone">+7 900 111-22-33</a>
         <a href="https://t.me/yana_tg" target="_blank" rel="noopener noreferrer" class="contact-tg">@yana_tg</a>
       </div>
 
-      <!-- Жених — справа -->
-      <div class="contact-card reveal" style="transition-delay: 0.3s">
+      <div class="contact-card reveal" style="transition-delay: 0.25s">
         <span class="contact-role">Жених</span>
         <span class="contact-person-name">Артём</span>
         <a href="tel:+79004445566" class="contact-phone">+7 900 444-55-66</a>
         <a href="https://t.me/artem_tg" target="_blank" rel="noopener noreferrer" class="contact-tg">@artem_tg</a>
       </div>
+    </div>
+  </section>
+
+  <!-- ДЕВЯТЫЙ БЛОК: ПАРА.PNG — в самом конце -->
+  <section class="section9">
+    <div class="pair-photo-wrap reveal-photo">
+      <img class="pair-photo" src="пара.png" alt="Артём и Яна">
     </div>
   </section>
 
@@ -1244,17 +1129,14 @@
           <span class="subhead">Подарки</span>
           Мы будем рады, если вы решите порадовать нас не букетом, а вкладом в нашу общую мечту — свадебное путешествие. Но главный подарок для нас — ваше присутствие.
         </p>
-
         <p>
           <span class="subhead">Дети</span>
           Мы очень любим детей, но формат праздника рассчитан на взрослых. Будем благодарны, если вы найдёте возможность оставить малышей дома — так вечер пройдёт спокойнее для всех.
         </p>
-
         <p>
           <span class="subhead">Цветы</span>
           Если хотите подарить цветы — отдайте предпочтение живым композициям в лаймовых, бирюзовых и солнечных оттенках. Они отлично впишутся в атмосферу нашего дня.
         </p>
-
         <p>
           <span class="subhead">Тосты и сюрпризы</span>
           Если вы готовите творческий номер или необычное поздравление — заранее сообщите нам, чтобы мы могли учесть это в программе вечера.
@@ -1265,7 +1147,7 @@
 
   <div class="error-message" id="errorMessage">
     Не удалось загрузить изображение. Проверьте, что файлы «1.png»,
-    «овал.png», «зал.png», «рамка.png», «образы.png» и
+    «овал.png», «зал.png», «рамка.png», «образы.png», «пара.png» и
     «ofont.ru_Woodstick.ttf» лежат рядом с index.html.
   </div>
 
@@ -1288,8 +1170,8 @@
       photo.classList.add('is-visible');
     }
 
-    /* ===== АНИМАЦИЯ ПОЯВЛЕНИЯ ПРИ ПРОКРУТКЕ ===== */
-    const revealEls = document.querySelectorAll('.reveal');
+    /* ===== КНОПКИ И ФОТО: IntersectionObserver ===== */
+    const observerEls = document.querySelectorAll('.reveal, .reveal-photo');
 
     if ('IntersectionObserver' in window) {
       const observer = new IntersectionObserver((entries) => {
@@ -1304,10 +1186,30 @@
         rootMargin: '0px 0px -40px 0px'
       });
 
-      revealEls.forEach(el => observer.observe(el));
+      observerEls.forEach(el => observer.observe(el));
     } else {
-      revealEls.forEach(el => el.classList.add('is-visible'));
+      observerEls.forEach(el => el.classList.add('is-visible'));
     }
+
+    /* ===== ТЕКСТ (reveal-left / reveal-right): только при полной видимости ===== */
+    const textEls = document.querySelectorAll('.reveal-left, .reveal-right');
+
+    function handleTextReveals() {
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      textEls.forEach(el => {
+        if (el.classList.contains('is-visible')) return;
+        const rect = el.getBoundingClientRect();
+        const fullyVisible = rect.top >= 0 && rect.bottom <= vh;
+        const tooTall = rect.height > vh;
+        if (fullyVisible || (tooTall && rect.top <= 0 && rect.bottom >= vh)) {
+          el.classList.add('is-visible');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', handleTextReveals, { passive: true });
+    window.addEventListener('resize', handleTextReveals, { passive: true });
+    handleTextReveals();
 
     /* ===== МОДАЛЬНОЕ ОКНО ===== */
     const openModalBtn = document.getElementById('openModal');
