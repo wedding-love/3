@@ -426,12 +426,14 @@
       transform: translateY(0);
     }
 
-    /* ===== ПОЛОСА ПРОКРУТКИ С ДАТОЙ ===== */
+    /* ===== ПОЛОСА ПРОКРУТКИ С ДАТОЙ (ЛАЙМОВАЯ ЛЕНТА, МАЛИНОВЫЙ ТЕКСТ) ===== */
     .marquee {
       width: 100%;
       overflow: hidden;
       padding: 18px 0;
-      background: transparent;
+      background: #DBE586;            /* лаймовая лента */
+      border-top: 3px solid #DB1374;
+      border-bottom: 3px solid #DB1374;
     }
 
     .marquee-track {
@@ -450,17 +452,16 @@
     }
 
     .marquee-group span {
-      color: #DBE586;
+      color: #DB1374;                 /* малиновый текст */
       font-family: 'Woodstick', Arial, sans-serif;
       font-size: clamp(28px, 5vw, 56px);
       line-height: 1;
       letter-spacing: 3px;
       flex-shrink: 0;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
     }
 
     .marquee-group .heart {
-      color: #DBE586;
+      color: #DB1374;                 /* малиновое сердечко */
       font-size: clamp(22px, 4vw, 44px);
       letter-spacing: 0;
     }
@@ -470,7 +471,7 @@
       to { transform: translateX(-50%); }
     }
 
-    /* ===== СЕДЬМОЙ БЛОК: АНКЕТА ГОСТЯ (без фона-картинки) ===== */
+    /* ===== СЕДЬМОЙ БЛОК: АНКЕТА ГОСТЯ ===== */
     .survey-block {
       position: relative;
       width: 100%;
@@ -531,7 +532,6 @@
       min-height: 78px;
     }
 
-    /* ОТВЕТЫ В СТОЛБИК */
     .survey-options {
       display: flex;
       flex-direction: column;
@@ -595,6 +595,28 @@
 
     .survey-thanks.is-visible {
       display: block;
+    }
+
+    /* ===== ТЕКСТ ПОСЛЕ АНКЕТЫ ===== */
+    .after-survey {
+      width: 100%;
+      max-width: 720px;
+      margin: 40px auto 0;
+      color: #DBE586;
+      font-family: 'Comfortaa', Arial, sans-serif;
+      font-weight: 700;
+      font-size: clamp(15px, 1.8vw, 20px);
+      line-height: 1.55;
+      text-align: center;
+      letter-spacing: 0.2px;
+    }
+
+    .after-survey .date {
+      color: #DB1374;
+      font-family: 'Woodstick', Arial, sans-serif;
+      font-size: clamp(22px, 3vw, 32px);
+      letter-spacing: 1px;
+      white-space: nowrap;
     }
 
     /* ===== МОДАЛЬНОЕ ОКНО ===== */
@@ -747,19 +769,20 @@
         font-size: 16px;
       }
 
-      /* Полоса прокрутки на мобильном */
       .marquee { padding: 12px 0; }
       .marquee-group { gap: 40px; padding-right: 40px; }
       .marquee-group span { font-size: 24px; letter-spacing: 2px; }
       .marquee-group .heart { font-size: 20px; }
 
-      /* Анкета на мобильном */
       .survey-label { font-size: 14px; }
       .survey-input,
       .survey-textarea { font-size: 12px; padding: 8px 10px; }
       .survey-option { font-size: 12px; }
       .survey-option input { width: 16px; height: 16px; }
       .survey-submit { font-size: 15px; padding: 10px 22px; }
+
+      .after-survey { font-size: 14px; margin-top: 28px; }
+      .after-survey .date { font-size: 22px; }
 
       .modal { padding: 40px 20px 30px; }
     }
@@ -907,7 +930,7 @@
     </button>
   </section>
 
-  <!-- ПОЛОСА ПРОКРУТКИ С ДАТОЙ -->
+  <!-- ПОЛОСА ПРОКРУТКИ С ДАТОЙ (ЛАЙМОВАЯ ЛЕНТА, МАЛИНОВЫЙ ТЕКСТ) -->
   <div class="marquee" aria-hidden="true">
     <div class="marquee-track">
       <div class="marquee-group">
@@ -1042,6 +1065,11 @@
 
       <div class="survey-thanks" id="surveyThanks">
         Спасибо! Мы получили ваши ответы и очень ждём встречи ♥
+      </div>
+
+      <!-- ТЕКСТ ПОСЛЕ АНКЕТЫ -->
+      <div class="after-survey reveal" style="transition-delay: 0.15s">
+        <p>Пожалуйста, подтвердите своё присутствие до <span class="date">02.06.2027</span> — это поможет нам всё подготовить и сделать праздник удобным для каждого гостя.</p>
       </div>
     </div>
   </section>
