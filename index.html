@@ -36,10 +36,10 @@
       color: #DBE586;
     }
 
-    /* Обёртка для верхнего текста — опущено ниже от верха */
+    /* Обёртка для верхнего текста — опущено ещё ниже */
     .top-text-wrap {
       position: absolute;
-      top: 60px;                 /* было 6px — опустили */
+      top: 80px;                 /* было 60px — опустили ещё */
       left: 50%;
       transform: translateX(-50%);
       z-index: 3;
@@ -70,11 +70,11 @@
       }
     }
 
-    /* Фото — ещё ниже, ближе к концу экрана */
+    /* Фото — прижато к низу экрана */
     .photo-block {
       position: absolute;
       left: 50%;
-      bottom: -4vh;              /* чуть уходит за нижнюю кромку */
+      bottom: -4vh;
       transform: translateX(-50%);
       line-height: 0;
       z-index: 1;
@@ -82,7 +82,7 @@
 
     .photo {
       max-width: 100vw;
-      max-height: 92vh;          /* стало выше и длиннее */
+      max-height: 92vh;
       width: auto;
       height: auto;
       display: block;
@@ -97,11 +97,11 @@
       transform: scale(1);
     }
 
-    /* Текст в конце экрана поверх фото — без подложки, цвет #DB1374 */
+    /* Текст поверх фото — без подложки, цвет #DB1374 */
     .bottom-text {
       position: absolute;
       left: 50%;
-      bottom: 16%;               /* подняли выше, было 12% */
+      bottom: calc(16% - 2px);   /* опущено буквально на 2px */
       transform: translateX(-50%);
       color: #DB1374;
       font-family: 'Woodstick', Arial, sans-serif;
