@@ -426,38 +426,78 @@
       transform: translateY(0);
     }
 
-    /* ===== СЕДЬМОЙ БЛОК: АНКЕТА ГОСТЯ (сердце на весь блок) ===== */
+    /* ===== ПОЛОСА ПРОКРУТКИ С ДАТОЙ ===== */
+    .marquee {
+      width: 100%;
+      overflow: hidden;
+      padding: 18px 0;
+      background: transparent;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      white-space: nowrap;
+      animation: marquee 18s linear infinite;
+      will-change: transform;
+    }
+
+    .marquee-group {
+      display: flex;
+      align-items: center;
+      gap: 70px;
+      padding-right: 70px;
+    }
+
+    .marquee-group span {
+      color: #DBE586;
+      font-family: 'Woodstick', Arial, sans-serif;
+      font-size: clamp(28px, 5vw, 56px);
+      line-height: 1;
+      letter-spacing: 3px;
+      flex-shrink: 0;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+
+    .marquee-group .heart {
+      color: #DBE586;
+      font-size: clamp(22px, 4vw, 44px);
+      letter-spacing: 0;
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ===== СЕДЬМОЙ БЛОК: АНКЕТА ГОСТЯ (без фона-картинки) ===== */
     .survey-block {
       position: relative;
       width: 100%;
       max-width: 760px;
-      background-image: url('сердце.png');
-      background-size: 100% 100%;     /* растянуто на весь блок */
-      background-repeat: no-repeat;
-      background-position: center;
-      padding: 11% 12%;
+      background: transparent;
+      padding: 0;
       box-sizing: border-box;
     }
 
     .survey-form {
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 22px;
       text-align: left;
     }
 
     .survey-field {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 8px;
     }
 
     .survey-label {
       color: #DBE586;
       font-family: 'Woodstick', Arial, sans-serif;
-      font-size: clamp(15px, 1.9vw, 22px);
+      font-size: clamp(16px, 1.9vw, 22px);
       letter-spacing: 0.3px;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
     }
 
     .survey-input,
@@ -491,29 +531,31 @@
       min-height: 78px;
     }
 
+    /* ОТВЕТЫ В СТОЛБИК */
     .survey-options {
       display: flex;
-      flex-wrap: wrap;
-      gap: 8px 18px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
     }
 
     .survey-option {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       color: #DBE586;
       font-family: 'Comfortaa', Arial, sans-serif;
       font-weight: 600;
       font-size: clamp(13px, 1.4vw, 16px);
       cursor: pointer;
-      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
     }
 
     .survey-option input {
-      accent-color: #DB1374;
-      width: 16px;
-      height: 16px;
+      accent-color: #DBE586;
+      width: 18px;
+      height: 18px;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .survey-submit {
@@ -544,7 +586,7 @@
     .survey-thanks {
       display: none;
       text-align: center;
-      color: #DB1374;
+      color: #DBE586;
       font-family: 'Woodstick', Arial, sans-serif;
       font-size: clamp(22px, 3.2vw, 32px);
       line-height: 1.3;
@@ -705,12 +747,18 @@
         font-size: 16px;
       }
 
+      /* Полоса прокрутки на мобильном */
+      .marquee { padding: 12px 0; }
+      .marquee-group { gap: 40px; padding-right: 40px; }
+      .marquee-group span { font-size: 24px; letter-spacing: 2px; }
+      .marquee-group .heart { font-size: 20px; }
+
       /* Анкета на мобильном */
-      .survey-block { padding: 13% 13%; }
-      .survey-label { font-size: 13px; }
+      .survey-label { font-size: 14px; }
       .survey-input,
       .survey-textarea { font-size: 12px; padding: 8px 10px; }
       .survey-option { font-size: 12px; }
+      .survey-option input { width: 16px; height: 16px; }
       .survey-submit { font-size: 15px; padding: 10px 22px; }
 
       .modal { padding: 40px 20px 30px; }
@@ -859,6 +907,32 @@
     </button>
   </section>
 
+  <!-- ПОЛОСА ПРОКРУТКИ С ДАТОЙ -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <div class="marquee-group">
+        <span>18.08.2027</span>
+        <span class="heart">♥</span>
+        <span>18.08.2027</span>
+        <span class="heart">♥</span>
+        <span>18.08.2027</span>
+        <span class="heart">♥</span>
+        <span>18.08.2027</span>
+        <span class="heart">♥</span>
+      </div>
+      <div class="marquee-group" aria-hidden="true">
+        <span>18.08.2027</span>
+        <span class="heart">♥</span>
+        <span>18.08.2027</span>
+        <span class="heart">♥</span>
+        <span>18.08.2027</span>
+        <span class="heart">♥</span>
+        <span>18.08.2027</span>
+        <span class="heart">♥</span>
+      </div>
+    </div>
+  </div>
+
   <!-- СЕДЬМОЙ БЛОК: АНКЕТА ГОСТЯ -->
   <section class="section7">
     <div class="survey-block reveal">
@@ -1004,8 +1078,8 @@
 
   <div class="error-message" id="errorMessage">
     Не удалось загрузить изображение. Проверьте, что файлы «1.png»,
-    «овал.png», «зал.png», «рамка.png», «сердце.png» и
-    «ofont.ru_Woodstick.ttf» лежат рядом с index.html.
+    «овал.png», «зал.png», «рамка.png» и «ofont.ru_Woodstick.ttf»
+    лежат рядом с index.html.
   </div>
 
   <script>
@@ -1085,7 +1159,6 @@
     surveyForm.addEventListener('submit', (e) => {
       e.preventDefault();
 
-      // Собираем данные (можно потом отправить на сервер / Telegram / Google Forms)
       const formData = new FormData(surveyForm);
       const data = {};
       for (const [key, value] of formData.entries()) {
