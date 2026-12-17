@@ -184,6 +184,8 @@
     .section8 {
       padding-top: 20px;
       padding-bottom: 100px;
+      padding-left: 24px;      /* одинаковые отступы слева/справа */
+      padding-right: 24px;
     }
 
     .invite-title {
@@ -656,14 +658,14 @@
       letter-spacing: 0.2px;
     }
 
-    /* Два квадрата в одну строку: слева невеста, справа жених */
+    /* Два прямоугольника в одну строку: слева невеста, справа жених */
     .contacts-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 26px;
+      gap: 16px;                       /* небольшой отступ по центру */
       max-width: 720px;
       width: 100%;
-      margin: 0 auto;
+      margin: 0 auto;                  /* центрирование — равные отступы слева и справа */
       align-items: stretch;
     }
 
@@ -679,7 +681,6 @@
       border-radius: 18px;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
       text-decoration: none;
-      aspect-ratio: 1 / 1;       /* квадрат */
       transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
 
@@ -701,21 +702,27 @@
       font-weight: 700;
       font-size: clamp(14px, 1.6vw, 18px);
       line-height: 1.2;
+      color: #DB1374;
     }
 
-    .contact-phone {
-      font-family: 'Comfortaa', Arial, sans-serif;
-      font-weight: 700;
-      font-size: clamp(13px, 1.5vw, 17px);
-      line-height: 1.2;
-      white-space: nowrap;
-    }
-
+    /* Телефон и Telegram — малиновые, без подчёркивания */
+    .contact-phone,
     .contact-tg {
       font-family: 'Comfortaa', Arial, sans-serif;
       font-weight: 700;
       font-size: clamp(13px, 1.5vw, 17px);
       line-height: 1.2;
+      color: #DB1374;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .contact-phone:hover,
+    .contact-tg:hover {
+      text-decoration: underline;
+    }
+
+    .contact-tg {
       opacity: 0.85;
     }
 
@@ -817,7 +824,7 @@
       .section6,
       .section7,
       .section8 {
-        padding: 30px 12px 40px;
+        padding: 30px 16px 40px;     /* одинаковые 16px слева/справа */
       }
 
       .section7 {
@@ -828,6 +835,8 @@
       .section8 {
         padding-top: 20px;
         padding-bottom: 70px;
+        padding-left: 16px;
+        padding-right: 16px;
       }
 
       .venue-grid {
@@ -895,10 +904,10 @@
       .survey-option input { width: 16px; height: 16px; }
       .survey-submit { font-size: 15px; padding: 10px 22px; }
 
-      /* Контакты на мобильном — остаются в 2 колонки */
+      /* Контакты на мобильном — остаются в 2 колонки, прямоугольные */
       .contacts-intro { font-size: 13px; margin-bottom: 22px; }
-      .contacts-grid { gap: 12px; }
-      .contact-card { padding: 16px 10px; gap: 5px; border-radius: 14px; }
+      .contacts-grid { gap: 10px; }
+      .contact-card { padding: 18px 10px; gap: 6px; border-radius: 14px; }
       .contact-role { font-size: 16px; }
       .contact-person-name { font-size: 12px; }
       .contact-phone { font-size: 11px; }
