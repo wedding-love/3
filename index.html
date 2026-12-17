@@ -5,13 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Мы женимся! — Артём и Яна</title>
 
-  <!-- Google Fonts: Comfortaa (плотный «маркерный» шрифт) -->
+  <!-- Google Fonts: Comfortaa -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@600;700&display=swap" rel="stylesheet">
 
   <style>
-    /* Подключение шрифта Woodstick */
     @font-face {
       font-family: 'Woodstick';
       src: url('ofont.ru_Woodstick.ttf') format('truetype');
@@ -40,7 +39,7 @@
       color: #DBE586;
     }
 
-    /* ===== УНИВЕРСАЛЬНАЯ АНИМАЦИЯ ПОЯВЛЕНИЯ ===== */
+    /* ===== УНИВЕРСАЛЬНАЯ АНИМАЦИЯ ===== */
     .reveal {
       opacity: 0;
       transform: translateY(40px);
@@ -154,11 +153,11 @@
       }
     }
 
-    /* ===== ОБЩИЕ СТИЛИ ДЛЯ СЕКЦИЙ ===== */
+    /* ===== ОБЩИЕ СТИЛИ СЕКЦИЙ ===== */
     .section2,
     .section3 {
       width: 100%;
-      padding: 80px 24px 100px;
+      padding: 40px 24px 50px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -166,13 +165,17 @@
       text-align: center;
     }
 
+    .section3 {
+      padding-top: 20px;
+    }
+
     .invite-title {
       color: #DBE586;
       font-family: 'Woodstick', Arial, sans-serif;
-      font-size: clamp(32px, 6vw, 64px);
+      font-size: clamp(30px, 5vw, 56px);
       line-height: 1.1;
       letter-spacing: 1px;
-      margin-bottom: 28px;
+      margin-bottom: 20px;
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
     }
 
@@ -191,25 +194,26 @@
     .frame-block {
       position: relative;
       display: inline-block;
-      margin-top: 48px;
+      margin-top: 32px;
       max-width: 92vw;
       line-height: 0;
     }
 
     .frame-img {
       max-width: 100%;
-      max-height: 60vh;
+      max-height: 55vh;
       width: auto;
       height: auto;
       display: block;
     }
 
+    /* Дата — малиновый цвет #DB1374 */
     .frame-date {
       position: absolute;
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      color: #DBE586;
+      color: #DB1374;
       font-family: 'Woodstick', Arial, sans-serif;
       font-size: clamp(28px, 5vw, 60px);
       line-height: 1;
@@ -220,23 +224,21 @@
       padding: 0;
       border: 0;
       pointer-events: none;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
     }
 
     /* ===== ТРЕТИЙ БЛОК (МЕСТО ПРОВЕДЕНИЯ) ===== */
     .venue-block {
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;              /* строго в одну строку */
       align-items: center;
       justify-content: center;
-      gap: 40px;
+      gap: 32px;
       max-width: 1100px;
       width: 100%;
-      margin-top: 8px;
     }
 
     .venue-photo-wrap {
-      flex: 1 1 320px;
+      flex: 0 1 48%;
       max-width: 520px;
       line-height: 0;
     }
@@ -248,20 +250,20 @@
     }
 
     .venue-info {
-      flex: 1 1 320px;
+      flex: 0 1 48%;
       max-width: 520px;
       text-align: left;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 24px;
+      gap: 20px;
     }
 
     .venue-address {
       color: #DBE586;
       font-family: 'Comfortaa', Arial, sans-serif;
       font-weight: 700;
-      font-size: clamp(18px, 2.1vw, 24px);
+      font-size: clamp(16px, 1.8vw, 22px);
       line-height: 1.5;
       letter-spacing: 0.2px;
     }
@@ -269,19 +271,19 @@
     .venue-address .city {
       display: block;
       font-family: 'Woodstick', Arial, sans-serif;
-      font-size: clamp(26px, 3.4vw, 38px);
+      font-size: clamp(24px, 3vw, 36px);
       font-weight: normal;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
       letter-spacing: 1px;
     }
 
     .venue-button {
       display: inline-block;
-      padding: 14px 30px;
+      padding: 12px 26px;
       background-color: #DBE586;
       color: #DB1374;
       font-family: 'Woodstick', Arial, sans-serif;
-      font-size: clamp(16px, 2vw, 22px);
+      font-size: clamp(16px, 1.8vw, 22px);
       text-decoration: none;
       border-radius: 40px;
       border: 0;
@@ -300,9 +302,17 @@
       transform: translateY(0);
     }
 
+    /* На узких экранах — в колонку */
     @media (max-width: 760px) {
       .venue-block {
         flex-direction: column;
+        gap: 24px;
+      }
+
+      .venue-photo-wrap,
+      .venue-info {
+        flex: 1 1 100%;
+        max-width: 100%;
       }
 
       .venue-info {
@@ -311,7 +321,7 @@
       }
     }
 
-    /* ===== СООБЩЕНИЕ ОБ ОШИБКЕ ЗАГРУЗКИ ===== */
+    /* ===== ОШИБКА ЗАГРУЗКИ ===== */
     .error-message {
       display: none;
       position: fixed;
@@ -415,7 +425,6 @@
     const photo = document.getElementById('mainPhoto');
     const errorMessage = document.getElementById('errorMessage');
 
-    // Обработка главного фото первого экрана
     photo.addEventListener('load', () => {
       photo.classList.add('is-visible');
       errorMessage.classList.remove('is-visible');
@@ -430,7 +439,7 @@
       photo.classList.add('is-visible');
     }
 
-    // Появление всех .reveal-элементов при прокрутке
+    // Появление .reveal при прокрутке
     const revealEls = document.querySelectorAll('.reveal');
 
     if ('IntersectionObserver' in window) {
@@ -445,7 +454,6 @@
 
       revealEls.forEach(el => observer.observe(el));
     } else {
-      // Фолбэк для старых браузеров
       revealEls.forEach(el => el.classList.add('is-visible'));
     }
   </script>
