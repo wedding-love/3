@@ -95,7 +95,7 @@
     .photo-block {
       position: absolute;
       left: 50%;
-      bottom: -4vh;
+      bottom: -6vh;                 /* фото ещё чуть ниже и крупнее */
       transform: translateX(-50%);
       line-height: 0;
       z-index: 1;
@@ -103,7 +103,7 @@
 
     .photo {
       max-width: 100vw;
-      max-height: 92vh;
+      max-height: 96vh;              /* чуть увеличили */
       width: auto;
       height: auto;
       display: block;
@@ -232,7 +232,7 @@
       pointer-events: none;
     }
 
-    /* ===== ТРЕТИЙ БЛОК: ФОТО СЛЕВА / ТЕКСТ СПРАВА (ВСЕГДА ДВЕ КОЛОНКИ) ===== */
+    /* ===== ТРЕТИЙ БЛОК: ФОТО СЛЕВА / ТЕКСТ СПРАВА ===== */
     .venue-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -331,24 +331,25 @@
       text-align: center;
     }
 
-    /* Время и название события — малиновый + Woodstick */
+    /* Время и название события — малиновый + Woodstick, одна строка */
     .timing-time {
       color: #DB1374;
       font-family: 'Woodstick', Arial, sans-serif;
-      font-size: clamp(20px, 3vw, 32px);
+      font-size: clamp(18px, 2.4vw, 26px);
       line-height: 1.15;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
     }
 
-    /* Описание — лаймовый + Comfortaa */
+    /* Описание — тоже малиновый, Comfortaa */
     .timing-desc {
-      color: #DBE586;
+      color: #DB1374;
       font-family: 'Comfortaa', Arial, sans-serif;
       font-weight: 600;
       font-size: clamp(13px, 1.5vw, 17px);
       line-height: 1.4;
       margin-top: 4px;
-      max-width: 90%;
+      max-width: 92%;
     }
 
     /* ===== МОБИЛЬНАЯ АДАПТАЦИЯ ===== */
@@ -408,12 +409,14 @@
         padding: 10% 12%;
       }
 
+      /* Время и название — одна строка, но мельче */
       .timing-time {
-        font-size: 17px;
+        font-size: clamp(13px, 4.2vw, 17px);
+        letter-spacing: 0;
       }
 
       .timing-desc {
-        font-size: 12px;
+        font-size: 11px;
       }
 
       .timing-list {
